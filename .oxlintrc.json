@@ -1,0 +1,109 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "oxc", "import", "typescript", "unicorn", "react", "jsx-a11y", "nextjs"],
+  "jsPlugins": [
+    { "name": "repository-imports", "specifier": "#import-path-oxlint" },
+    { "name": "strict-code", "specifier": "#strict-code-oxlint" },
+    { "name": "responsibility", "specifier": "#responsibility-oxlint" },
+    { "name": "sonarjs", "specifier": "#sonarjs-oxlint" }
+  ],
+  "rules": {
+    "repository-imports/no-relative-imports": "error",
+    "repository-imports/backend-boundaries": "error",
+    "repository-imports/frontend-boundaries": "error",
+    "repository-imports/model-boundaries": "error",
+    "strict-code/no-mutation": "error",
+    "strict-code/sort-array-copy": "error",
+    "strict-code/no-function-keyword": "error",
+    "strict-code/no-unknown-type": "error",
+    "strict-code/no-assertions": "error",
+    "strict-code/no-suppressions": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/no-unsafe-function-type": "error",
+    "typescript/no-wrapper-object-types": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/consistent-type-assertions": ["error", { "assertionStyle": "never" }],
+    "typescript/consistent-type-definitions": ["error", "interface"],
+    "typescript/ban-ts-comment": ["error", { "ts-ignore": true, "ts-expect-error": true, "ts-nocheck": true }],
+    "typescript/explicit-function-return-type": ["error", {
+      "allowExpressions": true,
+      "allowTypedFunctionExpressions": true,
+      "allowHigherOrderFunctions": true
+    }],
+    "eslint/no-eval": "error",
+    "eslint/no-implied-eval": "error",
+    "eslint/no-new-func": "error",
+    "eslint/eqeqeq": ["error", "always"],
+    "eslint/curly": ["error", "all"],
+    "eslint/no-var": "error",
+    "eslint/prefer-const": "error",
+    "eslint/no-else-return": ["error", { "allowElseIf": false }],
+    "eslint/no-nested-ternary": "error",
+    "eslint/no-param-reassign": ["error", { "props": true }],
+    "import/no-duplicates": "error",
+    "import/no-mutable-exports": "error",
+    "nextjs/no-async-client-component": "error",
+    "nextjs/no-html-link-for-pages": "error",
+    "nextjs/no-img-element": "error",
+    "react/exhaustive-deps": "error",
+    "unicorn/no-array-reverse": "error"
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.ts", "src/**/*.tsx"],
+      "rules": {
+        "repository-imports/no-generic-helpers": "error",
+        "react/no-danger": "error",
+        "react/jsx-no-script-url": "error",
+        "sonarjs/cognitive-complexity": ["error", 6],
+        "eslint/max-depth": ["error", 2],
+        "eslint/max-lines-per-function": ["error", { "max": 35, "skipBlankLines": true, "skipComments": true }],
+        "typescript/consistent-type-definitions": ["error", "type"],
+        "typescript/prefer-for-of": "error",
+        "unicorn/prefer-single-call": "error",
+        "strict-code/regexp-pattern-file": "error",
+        "responsibility/fetch-client": "error",
+        "responsibility/orchestrating-hook": "error",
+        "responsibility/presentational-component": "error"
+      }
+    },
+    {
+      "files": ["src/**/*.tsx"],
+      "rules": {
+        "eslint/max-lines-per-function": ["error", { "max": 60, "skipBlankLines": true, "skipComments": true }]
+      }
+    },
+    {
+      "files": ["src/**/*.test.ts", "src/**/*.test.tsx"],
+      "rules": {
+        "eslint/max-lines-per-function": ["error", { "max": 100, "skipBlankLines": true, "skipComments": true }]
+      }
+    },
+    {
+      "files": [
+        "src/backend/accounts/infrastructure/accounts-database/accounts-database.generated.ts",
+        "src/i18n/next-intl.d.ts"
+      ],
+      "rules": {
+        "typescript/consistent-type-definitions": ["error", "interface"]
+      }
+    }
+  ],
+  "categories": {
+    "correctness": "error"
+  },
+  "options": {
+    "respectEslintDisableDirectives": false,
+    "reportUnusedDisableDirectives": "error"
+  },
+  "ignorePatterns": [".next/", "out/", "build/", "coverage/", "next-env.d.ts"]
+}

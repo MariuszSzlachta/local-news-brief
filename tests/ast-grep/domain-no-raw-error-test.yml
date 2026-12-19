@@ -1,0 +1,10 @@
+id: domain-no-raw-error
+valid:
+  - 'throw new EditionInvariantError(editionId);'
+  - 'return { status: "rejected", code: "invalid-edition" };'
+  - 'class EditionInvariantError extends Error {}'
+invalid:
+  - 'throw new Error("invalid edition");'
+  - 'throw (new Error("invalid edition"));'
+  - 'throw Error("invalid edition");'
+  - 'throw new globalThis.Error("invalid edition");'

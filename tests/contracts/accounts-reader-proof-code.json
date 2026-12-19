@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "cases": {
+    "valid": { "input": "12345678", "expected": { "ok": true, "value": "12345678" } },
+    "malformed": { "input": "1234567\n", "expected": { "ok": false, "error": { "code": "malformed" } } },
+    "invalidShape": { "input": 12345678, "expected": { "ok": false, "error": { "code": "invalid_shape" } } },
+    "boundary": { "input": "00000001", "expected": { "ok": true, "value": "00000001" } }
+  }
+}

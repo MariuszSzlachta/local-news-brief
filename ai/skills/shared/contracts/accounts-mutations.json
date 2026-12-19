@@ -1,0 +1,32 @@
+[
+  {
+    "id": "byte-limit",
+    "path": "src/backend/accounts/presentation/bounded-form/bounded-body.service.ts",
+    "original": "nextTotal > this.#buffer.byteLength",
+    "replacement": "nextTotal >= this.#buffer.byteLength"
+  },
+  {
+    "id": "pending-reader",
+    "path": "src/backend/accounts/application/password-session/password-session.use-case.ts",
+    "original": "state !== \"verified\"",
+    "replacement": "state === \"missing\""
+  },
+  {
+    "id": "lost-reply",
+    "path": "src/backend/accounts/application/password-session/password-session.use-case.ts",
+    "original": "case \"uncertain\":\n      return { status: \"uncertain\" };",
+    "replacement": "case \"uncertain\":\n      return { status: \"definite\", value: { status: \"unavailable\" } };"
+  },
+  {
+    "id": "limited",
+    "path": "src/backend/accounts/presentation/reader-command/reader-command.service.ts",
+    "original": "if (admission.status !== \"admitted\")",
+    "replacement": "if (admission.status === \"unavailable\")"
+  },
+  {
+    "id": "recover-fields",
+    "path": "src/features/accounts/model/access-form/access-form.view-model.ts",
+    "original": "case \"register\":\n    case \"recover\": return [email];",
+    "replacement": "case \"register\": return [email];\n    case \"recover\": return [email, codeField(t)];"
+  }
+]

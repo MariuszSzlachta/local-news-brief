@@ -1,0 +1,14 @@
+title = "Local News Brief"
+
+[extend]
+useDefault = true
+
+# Fixed form decoder inputs exercise literal plus, encoded plus and space.
+[[rules]]
+id = "generic-api-key"
+[[rules.allowlists]]
+description = "Synthetic plus-sign cases in the Accounts form parser test"
+condition = "AND"
+paths = ['''^src/backend/accounts/presentation/form-fields/form-fields[.]parser[.]test[.]ts$''']
+regexTarget = "secret"
+regexes = ['''^1234567890123(%2B|[+])X$''']

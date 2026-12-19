@@ -1,0 +1,71 @@
+{
+  "feedback": {
+    "limitedTitle": "Too many attempts",
+    "limitedBody": "Wait before trying again.",
+    "unavailableTitle": "Service temporarily unavailable",
+    "unavailableBody": "We cannot confirm the outcome. Check your account before trying again.",
+    "accessLink": "Back to sign in",
+    "accountLink": "Back to account"
+  },
+  "form": {
+    "fields": {
+      "email": "Email address",
+      "code": "Email code",
+      "password": "Password",
+      "newPassword": "New password",
+      "codeInstruction": "Enter {digits, plural, one {# digit} other {# digits}}.",
+      "passwordInstruction": "Use between {min, number} and {max, number} characters."
+    },
+    "modes": {
+      "register": { "submitLabel": "Create account" },
+      "confirm": { "submitLabel": "Confirm email address" },
+      "sign-in": { "submitLabel": "Sign in" },
+      "recover": { "submitLabel": "Send code" },
+      "reset": { "submitLabel": "Reset password" }
+    }
+  },
+  "header": {
+    "brandLinkLabel": "Local News Brief",
+    "modes": {
+      "register": { "title": "Create account", "description": "Enter your email address to request a confirmation code." },
+      "confirm": { "title": "Confirm email address", "description": "Enter the code from your email and set your password." },
+      "sign-in": { "title": "Sign in", "description": "Sign in to access your account." },
+      "recover": { "title": "Recover account", "description": "Enter your email address to request a password reset code." },
+      "reset": { "title": "Set a new password", "description": "Enter the code from your email and choose a new password." }
+    }
+  },
+  "navigation": {
+    "ariaLabel": "Account navigation",
+    "signIn": "Sign in",
+    "register": "Create account",
+    "recover": "Recover account",
+    "home": "Home"
+  },
+  "status": {
+    "sent": "If this address needs confirmation, you may receive a message with a code. Check your inbox.",
+    "recoverySent": "If an active account exists for this address, we will send a password reset code.",
+    "confirmed": "Email address confirmed. You can now sign in.",
+    "passwordReset": "Your password has been changed. Sign in with your new password.",
+    "invalid": {
+      "register": "We could not create your account. Check your email address and try again.",
+      "confirm": "We could not confirm your details. Check the code and password and try again.",
+      "sign-in": "We could not sign you in. Check your email address and password.",
+      "recover": "We could not send the request. Check your email address and try again.",
+      "reset": "We could not change your password. Check your email address, code and new password."
+    },
+    "closed": "Registration is currently closed.",
+    "unavailable": "This action is temporarily unavailable. Please try again."
+  },
+  "session": {
+    "title": "Account",
+    "activeStatus": "Account active",
+    "unavailableStatus": "We cannot check your session right now. Please try again.",
+    "retryLabel": "Try again",
+    "signOutLabel": "Sign out"
+  },
+  "loading": {
+    "access": "Account access",
+    "preparing": "Preparing the form…",
+    "checking": "Checking account access…"
+  }
+}

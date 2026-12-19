@@ -1,0 +1,38 @@
+{
+  "categories": {
+    "correctness": "off"
+  },
+  "jsPlugins": [
+    {
+      "name": "boundary",
+      "specifier": "./boundary.oxlint.ts"
+    }
+  ],
+  "options": {
+    "respectEslintDisableDirectives": false
+  },
+  "rules": {
+    "boundary/semantic-ports": "error",
+    "boundary/named-settings": "error",
+    "boundary/narrow-accounts-fields": "error",
+    "boundary/provider-status": "error",
+    "boundary/accounts-bff-response-factory": "error",
+    "boundary/accounts-typed-persistence": "error",
+    "boundary/accounts-strict-object-boundaries": "error",
+    "boundary/accounts-request-method-boundary": "error",
+    "boundary/accounts-postgres-target-boundary": "error",
+    "boundary/accounts-route-registry": "error",
+    "boundary/no-static-namespace-class": "error",
+    "boundary/no-identity-wrapper": "error",
+    "boundary/no-reimplemented-standard-parser": "error",
+    "boundary/no-semantic-primitive-widening": "error",
+    "boundary/no-implementation-derived-contract": "error",
+    "boundary/no-unbounded-request-cleanup": "error",
+    "boundary/no-volatile-index-cutoff": "error",
+    "boundary/no-quadratic-accumulation": "error",
+    "boundary/no-silent-infrastructure-failure": "error",
+    "boundary/no-cross-feature-implementation-types": "error",
+    "boundary/no-undocumented-policy-literals": "error",
+    "boundary/exhaustive-domain-dispatch": "error"
+  }
+}

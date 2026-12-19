@@ -1,0 +1,135 @@
+[
+  {
+    "id": "A2",
+    "level": "unit",
+    "assertion": "Reject non-ASCII before folding case. Distinguish Kelvin sign from ASCII K and check legacy lookup.",
+    "observation": "The mailbox unit and A2 regression normalize ASCII K and k equally and reject U+212A before folding. A pinned-SDK prior-identity fixture confirms that the current provider signs in and reads the original reader for tagged, 64-character local and 63-character label addresses. Witnesses are mailbox-address.rule.test.ts, accounts-regression.test.mts:31 and tests/accounts/accounts-db.test.mts:989 and :1003.",
+    "result": "passed"
+  },
+  {
+    "id": "A4",
+    "level": "http",
+    "assertion": "Round-trip issuance and clearing, duplicate attributes and empty token. No confirmed login before serialization succeeds.",
+    "observation": "Real HTTP issues one nonempty host-only session cookie and sign-out clears it; a subsequent request using the old cookie is anonymous. The wire decoder rejects duplicate Path and empty issued tokens. A4 records uncertain/unavailable when the wire artifact is invalid, and the live-SDK fault test withholds cookie and redirect. Witnesses are accounts-http.test.mts:329 and :915, accounts-session-cookie.decoder.test.ts:27, accounts-regression.test.mts:61 and accounts-db.test.mts:1886.",
+    "result": "passed"
+  },
+  {
+    "id": "B1",
+    "level": "architecture",
+    "assertion": "Replace the identity provider in core tests without headers, SQL, cookie attributes or SDK result types.",
+    "observation": "Enrollment, recovery and password-session unit cases run with independent in-memory reservation and identity callbacks. The session core accepts an opaque receipt and a separately bound revocation with no transport headers, cookie attributes, SQL client or SDK response. Witnesses are enrollment.use-case.test.ts, password-recovery.use-case.test.ts and password-session.use-case.test.ts, with the current dependency-boundary check.",
+    "result": "passed"
+  },
+  {
+    "id": "B2",
+    "level": "types",
+    "assertion": "Reject mailbox-free sign-in admission at compile time. Exercise legitimate mailbox-free maintenance independently.",
+    "observation": "The admission-mailbox probe accepts typed sign-in with a mailbox and rejects the same sign-in without one. The database maintenance case runs its own retention CLI and role, asserts aggregate deletion counts and preserves ineligible rows independently of sign-in admission. Witnesses are accounts-type-probes.json and tests/accounts/accounts-db.test.mts:792.",
+    "result": "passed"
+  },
+  {
+    "id": "B3",
+    "level": "http",
+    "assertion": "Prove explicit sign-out admission, including denial before provider call and legitimate session clearing.",
+    "observation": "Controller regression returns 429 or 503 before binding revocation or calling sign-out, with no Set-Cookie. Real HTTP exhausts source and deployment windows separately while preserving the original session, then clears the cookie on admitted sign-out and removes its persisted session. Witnesses are accounts-regression.test.mts:97 and tests/accounts/accounts-http.test.mts:751.",
+    "result": "passed"
+  },
+  {
+    "id": "B4",
+    "level": "architecture",
+    "assertion": "Compile each use case against the smallest consumer-owned capability and replace its adapter independently.",
+    "observation": "Enrollment combines only lookup, pending-account and confirmation capabilities. Recovery combines lookup with recovery proof. Password sign-in combines lookup with open-session while revocation is separately bound. Each typed core fixture substitutes its capabilities independently and is compiled by the repository check. Witnesses are the three application use-case modules and their colocated tests.",
+    "result": "passed"
+  },
+  {
+    "id": "C4",
+    "level": "unit",
+    "assertion": "Tabulate operator intent against deployment eligibility. Make closed and unavailable independently observable.",
+    "observation": "Settings tests distinguish requested and eligible as open, requested with unavailable delivery or malformed quota as unavailable, and explicit closure or deployment ineligibility as closed. Closure takes precedence even with missing delivery or malformed ingress configuration. src/backend/accounts/infrastructure/reader-settings/reader-settings.config.test.ts:36 and :58.",
+    "result": "passed"
+  },
+  {
+    "id": "C6",
+    "level": "http",
+    "assertion": "Read a live account with delivery unavailable. Only dependent operations may fail.",
+    "observation": "With one valid cookie the HTTP suite obtains an active account in the without-mail and invalid-quota profiles, each using one session query and zero transports. Sign-out, existing confirmation and reset work, while new registration and recovery return 503 without durable, quota or mail effects. tests/accounts/accounts-http.test.mts:834 and :937.",
+    "result": "passed"
+  },
+  {
+    "id": "C7",
+    "level": "database",
+    "assertion": "On partial startup failure, shutdown and second close, each pool and transport is released once.",
+    "observation": "PostgreSQL observes the partially acquired connection disappear before retry and the active pool drain after terminal close. Thirty-two concurrent requests share each acquired resource, a second close returns the same promise and the SMTP close count is exactly one. tests/accounts/accounts-db.test.mts:419 and :445.",
+    "result": "passed"
+  },
+  {
+    "id": "D1",
+    "level": "database",
+    "assertion": "With 250 busy owners and a free row beyond the page, observe progress within two passes and preserve all owners.",
+    "observation": "The first retention worker deletes zero with 250 busy accounts. A new worker resumes and deletes the free account at record 251. It leaves all 250 protected accounts and every original reservation owner unchanged, then revisits the first account after its release. ai/skills/shared/contracts/accounts-postgres.test.mts:27.",
+    "result": "passed"
+  },
+  {
+    "id": "D3",
+    "level": "database",
+    "assertion": "Admit with a large expired backlog. Leave unrelated rows untouched, then drain in bounded maintenance batches.",
+    "observation": "With 751 expired and one live bucket, admission succeeds and issues the same SQL as the empty-backlog control, leaving all 752 unrelated rows. Maintenance deletes 250, 250, 250 and 1 while exactly one live bucket survives. ai/skills/shared/contracts/accounts-postgres.test.mts:77.",
+    "result": "passed"
+  },
+  {
+    "id": "E1",
+    "level": "browser",
+    "assertion": "Follow the invalid recovery redirect into an email-only retry and submit the corrected value.",
+    "observation": "Chromium follows the native invalid recovery response to the recover invalid URL, observes an alert and an email-only form posting to the original recovery route, and sends a corrected email before asserting HTTP 303 and the neutral reset destination. tests/accounts/accounts-browser.test.mts:392.",
+    "result": "passed"
+  },
+  {
+    "id": "E2",
+    "level": "browser",
+    "assertion": "Closed registration and confirmation expose no unusable submit action, including direct links.",
+    "observation": "Chromium sees closed registration without an email form, and direct links to closed confirmation both with and without a sent status show no form or send claim and offer login. The open preview remains usable and a valid direct confirmation POST on the closed origin leaves the proof unchanged. tests/accounts/accounts-browser.test.mts:175 and :270.",
+    "result": "passed"
+  },
+  {
+    "id": "F1",
+    "level": "tooling",
+    "assertion": "Exercise a distributed responsibility violation with low per-function complexity and a cohesive counterexample.",
+    "observation": "A real linter fixture with three individually small functions mixes admission, persistence acknowledgement and a Set-Cookie effect and fails semantic-ports. A cohesive sign-in using its ports passes at the same path. ai/skills/shared/boundary.oxlint.test.ts:96.",
+    "result": "passed"
+  },
+  {
+    "id": "F2",
+    "level": "tooling",
+    "assertion": "Allow private constants, associated types and local builders. Reject namespace classes and captured mutations.",
+    "observation": "Rule fixtures accept private module constants, a named associated type paired with a runtime export, and a private local array builder. They reject static namespace classes and captured mutations. Witnesses are setup-rule-verification.test.ts:46, strict-code.oxlint.test.ts:270 and :379, and boundary.oxlint.test.ts:13.",
+    "result": "passed"
+  },
+  {
+    "id": "F3",
+    "level": "tooling",
+    "assertion": "Drop a required skill, decision or review proof. The corresponding implementation session must fail.",
+    "observation": "Session witnesses show an omitted required skill blocks closure, invalid or stale scoped decision anchors block review registration, and absent or stale independent approval blocks the implementation loop. Witnesses are session-journal.test.ts:71, contract-evidence.test.ts:9 and implementation-session.test.ts:248.",
+    "result": "passed"
+  },
+  {
+    "id": "F4",
+    "level": "tooling",
+    "assertion": "Run separate cases per category. Omitted, duplicated, skipped, pending and failing cases cannot satisfy inventory.",
+    "observation": "The real unit inventory exits nonzero after skipping, marking pending, renaming, duplicating, failing, emptying or removing a required case; a title in the wrong file cannot substitute it. The unmodified suite passes its separate positive, boundary and rejection cases. ai/skills/shared/accounts-units.test.ts:8.",
+    "result": "passed"
+  },
+  {
+    "id": "F5",
+    "level": "tooling",
+    "assertion": "Kill each required non-equivalent mutation and show that survival or unrelated failure blocks acceptance.",
+    "observation": "The mutation runner reports kills at named assertions for byte-limit, pending-reader, lost-reply, limited and recover-fields after a green baseline. An equivalent-to-baseline surviving edit, missing edit site and unrelated failed assertion are rejected by ai/skills/shared/quality-gates.test.ts:61.",
+    "result": "passed"
+  },
+  {
+    "id": "F7",
+    "level": "architecture",
+    "assertion": "Remove identity wrappers. Keep a layer only where a specific invariant, translation or replaceable dependency is tested.",
+    "observation": "The exact architecture review verified zero boundary diagnostics after removing static and identity wrappers. It independently killed a swapped sign-out literal, and a real pg.Pool with an injected rejected end proved the direct factory shares the failed close promise and calls pool.end once. Witnesses are accounts-routes.config.test.ts:18, accounts-db.test.mts:364 and session accounts-architecture-18.",
+    "result": "passed"
+  }
+]

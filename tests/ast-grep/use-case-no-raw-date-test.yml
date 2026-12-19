@@ -1,0 +1,11 @@
+id: use-case-no-raw-date
+valid:
+  - 'const cutoff = clock.now();'
+  - 'const date = editionDate.toISOString();'
+  - 'type Clock = { readonly now: () => Date };'
+invalid:
+  - 'const cutoff = new Date();'
+  - 'const cutoff = new Date(input);'
+  - 'const currentTime = Date.now();'
+  - 'const currentTime = Date["now"]();'
+  - 'const cutoff = new globalThis.Date(input);'

@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "sessionId": "edition-time-order",
+  "task": "Sort editions by publication time with a stable tie-breaker",
+  "kind": "implementation",
+  "status": "complete",
+  "startedAt": "2026-12-10T12:00:00.000Z",
+  "endedAt": "2026-12-10T12:09:00.000Z",
+  "elapsedMs": 540000,
+  "scope": {
+    "paths": [
+      "/example/local-news-brief/src/backend/briefs/application/ordering/order-editions.query.test.ts",
+      "/example/local-news-brief/src/backend/briefs/application/ordering/order-editions.query.ts"
+    ],
+    "currentRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "summary": {
+    "agents": 3,
+    "subagents": 2,
+    "reviewRounds": 2,
+    "findings": 1,
+    "skillUses": 3,
+    "skillOmissions": 1,
+    "violations": 1,
+    "recoveredViolations": 1,
+    "checks": 4,
+    "failedChecks": 0
+  },
+  "agents": [
+    {
+      "agentId": "implementer",
+      "parentAgentId": null,
+      "role": "implementer",
+      "assignment": "Implement and verify edition ordering",
+      "startedAt": "2026-12-10T12:00:00.000Z",
+      "endedAt": "2026-12-10T12:09:00.000Z",
+      "elapsedMs": 540000,
+      "runtime": {
+        "platform": "codex",
+        "platformSessionId": "example-implementer-session",
+        "boundAt": "2026-12-10T12:00:00.000Z"
+      },
+      "plannedSkills": [
+        {
+          "skillId": "verify-one-source-export",
+          "verifier": "verify:one-export",
+          "inputs": [
+            "/example/local-news-brief/src/backend/briefs/application/ordering/order-editions.query.ts"
+          ]
+        }
+      ],
+      "usedSkills": [
+        {
+          "skillId": "verify-one-source-export",
+          "evidence": "Verified the ordering unit has one export.",
+          "recordedAt": "2026-12-10T12:02:10.000Z"
+        }
+      ],
+      "omittedSkills": [
+        {
+          "skillId": "verify-one-source-export",
+          "reasonAndImpact": "The first pass missed the dedicated check.",
+          "recordedAt": "2026-12-10T12:02:00.000Z",
+          "violationId": "skill:verify-one-source-export"
+        }
+      ],
+      "pendingSkillIds": [],
+      "decisions": [
+        {
+          "decisionId": "tie-breaker",
+          "chosenApproach": "Use the edition ID as the tie-breaker.",
+          "rejectedAlternatives": "Preserve upstream response order.",
+          "rationale": "An edition ID provides repeatable ordering across responses.",
+          "recordedAt": "2026-12-10T12:05:00.000Z"
+        }
+      ],
+      "noDecisionDeclarations": [],
+      "violations": [
+        {
+          "violationId": "skill:verify-one-source-export",
+          "description": "Dedicated export check missed on first pass.",
+          "recordedAt": "2026-12-10T12:02:00.000Z",
+          "recovery": {
+            "evidence": "Ran the export verifier before requesting review.",
+            "recordedAt": "2026-12-10T12:02:10.000Z"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "checkId": 1,
+          "command": "verify:one-export",
+          "skillId": "verify-one-source-export",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "exitCode": 0,
+          "evidence": "One export.",
+          "recordedAt": "2026-12-10T12:02:10.000Z"
+        },
+        {
+          "checkId": 2,
+          "command": "quality",
+          "skillId": null,
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "exitCode": 0,
+          "evidence": "npm run check and the rule tests passed.",
+          "recordedAt": "2026-12-10T12:02:30.000Z"
+        },
+        {
+          "checkId": 3,
+          "command": "verify:one-export",
+          "skillId": "verify-one-source-export",
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "exitCode": 0,
+          "evidence": "One export.",
+          "recordedAt": "2026-12-10T12:06:02.000Z"
+        },
+        {
+          "checkId": 4,
+          "command": "quality",
+          "skillId": null,
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "exitCode": 0,
+          "evidence": "npm run check and the rule tests passed.",
+          "recordedAt": "2026-12-10T12:06:30.000Z"
+        }
+      ],
+      "retrospectives": [
+        {
+          "endedAt": "2026-12-10T12:09:00.000Z",
+          "whatWorked": "The independent review found a missed edge case.",
+          "problemsOrOmissions": "The export check was late and equal-timestamps needed a correction.",
+          "nextImprovement": "Run the export verifier before delegation and keep a tie-breaker regression.",
+          "resumedAt": null,
+          "resumeReason": null
+        }
+      ]
+    },
+    {
+      "agentId": "review-one",
+      "parentAgentId": "implementer",
+      "role": "reviewer",
+      "assignment": "Check sort behavior and input preservation",
+      "startedAt": "2026-12-10T12:03:00.000Z",
+      "endedAt": "2026-12-10T12:04:30.000Z",
+      "elapsedMs": 90000,
+      "runtime": {
+        "platform": "codex",
+        "platformSessionId": "example-review-session",
+        "boundAt": "2026-12-10T12:03:00.000Z"
+      },
+      "plannedSkills": [
+        {
+          "skillId": "record-review-round",
+          "verifier": "journal",
+          "inputs": []
+        }
+      ],
+      "usedSkills": [
+        {
+          "skillId": "record-review-round",
+          "evidence": "Reproduced ordering differences for equal timestamps.",
+          "recordedAt": "2026-12-10T12:04:00.000Z"
+        }
+      ],
+      "omittedSkills": [],
+      "pendingSkillIds": [],
+      "decisions": [],
+      "noDecisionDeclarations": [
+        {
+          "reason": "Reviewed behavior against the acceptance criteria.",
+          "recordedAt": "2026-12-10T12:04:05.000Z"
+        }
+      ],
+      "violations": [],
+      "checks": [],
+      "retrospectives": [
+        {
+          "endedAt": "2026-12-10T12:04:30.000Z",
+          "whatWorked": "A minimal reproduction made the failure easy to verify.",
+          "problemsOrOmissions": "Found equal-timestamps.",
+          "nextImprovement": "Add an equal-timestamp case to the sorting review checklist.",
+          "resumedAt": null,
+          "resumeReason": null
+        }
+      ]
+    },
+    {
+      "agentId": "review-two",
+      "parentAgentId": "implementer",
+      "role": "reviewer",
+      "assignment": "Recheck the fix and the current scope",
+      "startedAt": "2026-12-10T12:07:00.000Z",
+      "endedAt": "2026-12-10T12:08:30.000Z",
+      "elapsedMs": 90000,
+      "runtime": {
+        "platform": "codex",
+        "platformSessionId": "example-review-session",
+        "boundAt": "2026-12-10T12:07:00.000Z"
+      },
+      "plannedSkills": [
+        {
+          "skillId": "record-review-round",
+          "verifier": "journal",
+          "inputs": []
+        }
+      ],
+      "usedSkills": [
+        {
+          "skillId": "record-review-round",
+          "evidence": "Confirmed the equal-timestamp fix and test.",
+          "recordedAt": "2026-12-10T12:08:00.000Z"
+        }
+      ],
+      "omittedSkills": [],
+      "pendingSkillIds": [],
+      "decisions": [],
+      "noDecisionDeclarations": [
+        {
+          "reason": "Verified the implementer correction.",
+          "recordedAt": "2026-12-10T12:08:01.000Z"
+        }
+      ],
+      "violations": [],
+      "checks": [],
+      "retrospectives": [
+        {
+          "endedAt": "2026-12-10T12:08:30.000Z",
+          "whatWorked": "The regression exercised both input orders.",
+          "problemsOrOmissions": "The first revision lacked a tie-breaker.",
+          "nextImprovement": "Keep the correction linked to equal-timestamps.",
+          "resumedAt": null,
+          "resumeReason": null
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "round": 1,
+      "reviewerAgentId": "review-one",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "verdict": "NEEDS_CHANGES",
+      "evidence": "Deterministic order missing for equal timestamps."
+    },
+    {
+      "round": 2,
+      "reviewerAgentId": "review-two",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "verdict": "APPROVED",
+      "evidence": "Verified the fix on the current revision."
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "equal-timestamps",
+      "reviewerAgentId": "review-one",
+      "severity": "medium",
+      "location": "/example/local-news-brief/src/backend/briefs/application/ordering/order-editions.query.ts:12",
+      "mistake": "Sorted only by publication time.",
+      "impact": "Equal timestamps exposed changes in upstream response order.",
+      "response": {
+        "agentId": "implementer",
+        "rootCause": "The comparator omitted an explicit tie-breaker.",
+        "correction": "Added edition ID comparison for equal timestamps.",
+        "prevention": "Added a regression with equal timestamps and reversed input."
+      },
+      "confirmations": [
+        {
+          "reviewerAgentId": "review-two",
+          "evidence": "The regression proves both input orders produce the same result."
+        }
+      ]
+    }
+  ],
+  "blockers": []
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Brief length",
+  "instructions": "Choose a size to compare versions of the same story.",
+  "previewNote": "This is a preview. Your choice is not saved.",
+  "size": "Brief size",
+  "fictional": "Fictional example",
+  "storyTitle": "New footbridge over the river",
+  "unavailable": "The preview is unavailable.",
+  "variant": "Version",
+  "sentences": {
+    "1": "The city will open a footbridge over the river on Saturday.",
+    "2": "It will connect the train station to the park.",
+    "3": "The walk between them will take five minutes.",
+    "4": "Gentle ramps lead up to both ends of the bridge.",
+    "5": "Lights in the railings will illuminate the bridge at night.",
+    "6": "Benches sit near the entrances.",
+    "7": "Trees line the paths leading to the bridge.",
+    "8": "Cyclists will also be able to use the bridge.",
+    "9": "The city says the opening will take place at ten o'clock.",
+    "10": "A guided walk will accompany the opening.",
+    "11": "Participants will learn the history of both riverbanks.",
+    "12": "The walk will be free.",
+    "13": "Construction took two years.",
+    "14": "The city funded the project from its budget.",
+    "15": "After opening, the area around the bridge will be accessible around the clock."
+  }
+}

@@ -1,0 +1,342 @@
+[
+  {
+    "id": "admission-mailbox",
+    "setup": "import type { AccountAdmission } from \"@/backend/accounts/application/account-admission/account-admission.port\";\ndeclare const admission: AccountAdmission;\ndeclare const source: Parameters<AccountAdmission[\"admit\"]>[0][\"trustedSource\"];\ndeclare const email: NonNullable<Parameters<AccountAdmission[\"admit\"]>[0][\"mailbox\"]>;",
+    "allowed": "export const usable: [typeof email] extends [never] ? false : true = true; void admission.admit({operation:\"sign-in\",trustedSource:source,mailbox:email});",
+    "forbidden": "void admission.admit({operation:\"sign-in\",trustedSource:source});",
+    "diagnostic": {
+      "code": 2345,
+      "contains": "mailbox"
+    }
+  },
+  {
+    "id": "proof-password",
+    "setup": "import type { RecoveryProof } from \"@/backend/accounts/application/mailbox-proof/mailbox-proof.port\";\nimport type { ReaderCommand } from \"@/backend/accounts/application/reader-command/reader-command.command\";\ndeclare const recovery: RecoveryProof;\ndeclare const command: Extract<ReaderCommand,{operation:\"reset\"}>;",
+    "allowed": "export const usable: [typeof command] extends [never] ? false : true = true; void recovery.completeRecovery({operation:\"reset\",code:command.code,mailbox:command.email,newPassword:command.password});",
+    "forbidden": "void recovery.completeRecovery({operation:\"reset\",code:command.code,mailbox:command.email});",
+    "diagnostic": {
+      "code": 2345,
+      "contains": "newPassword"
+    }
+  },
+  {
+    "id": "signIn-result",
+    "setup": "import type { createPasswordSession } from \"@/backend/accounts/application/password-session/password-session.use-case\";\ntype Outcome = Awaited<ReturnType<ReturnType<typeof createPasswordSession>[\"signIn\"]>>;",
+    "allowed": "export const good: Outcome[\"status\"] = \"signed-in\";",
+    "forbidden": "export const bad: Outcome[\"status\"] = \"signed-out\";",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "signed-out"
+    }
+  },
+  {
+    "id": "signOut-result",
+    "setup": "import type { createPasswordSession } from \"@/backend/accounts/application/password-session/password-session.use-case\";\ntype Outcome = Awaited<ReturnType<ReturnType<typeof createPasswordSession>[\"signOut\"]>>;",
+    "allowed": "export const good: Outcome[\"status\"] = \"signed-out\";",
+    "forbidden": "export const bad: Outcome[\"status\"] = \"signed-in\";",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "signed-in"
+    }
+  },
+  {
+    "id": "email-widening",
+    "setup": "import type { ReaderCommand } from \"@/backend/accounts/application/reader-command/reader-command.command\";\nimport { decodeAccountForm } from \"@/backend/accounts/presentation/form-fields/form-fields.parser\";\ntype Field = Extract<ReaderCommand,{operation:\"reset\"}>[\"email\"];\nconst result = decodeAccountForm({operation:\"reset\",body:\"email=a%40example.org&password=test-fixture-phrase&code=12345678\"});\nif (!result.ok || result.value.operation !== \"reset\") { throw new Error(\"Unusable reset command\"); }\ndeclare const raw: string;",
+    "allowed": "export const usable: [Field] extends [never] ? false : true = true; export const accepted: Field = result.value.email;",
+    "forbidden": "export const invalid: Field = raw;",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "MailboxAddress"
+    }
+  },
+  {
+    "id": "password-widening",
+    "setup": "import type { ReaderCommand } from \"@/backend/accounts/application/reader-command/reader-command.command\";\nimport { decodeAccountForm } from \"@/backend/accounts/presentation/form-fields/form-fields.parser\";\ntype Field = Extract<ReaderCommand,{operation:\"reset\"}>[\"password\"];\nconst result = decodeAccountForm({operation:\"reset\",body:\"email=a%40example.org&password=test-fixture-phrase&code=12345678\"});\nif (!result.ok || result.value.operation !== \"reset\") { throw new Error(\"Unusable reset command\"); }\ndeclare const raw: string;",
+    "allowed": "export const usable: [Field] extends [never] ? false : true = true; export const accepted: Field = result.value.password;",
+    "forbidden": "export const invalid: Field = raw;",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "ReaderPassword"
+    }
+  },
+  {
+    "id": "code-widening",
+    "setup": "import type { ReaderCommand } from \"@/backend/accounts/application/reader-command/reader-command.command\";\nimport { decodeAccountForm } from \"@/backend/accounts/presentation/form-fields/form-fields.parser\";\ntype Field = Extract<ReaderCommand,{operation:\"reset\"}>[\"code\"];\nconst result = decodeAccountForm({operation:\"reset\",body:\"email=a%40example.org&password=test-fixture-phrase&code=12345678\"});\nif (!result.ok || result.value.operation !== \"reset\") { throw new Error(\"Unusable reset command\"); }\ndeclare const raw: string;",
+    "allowed": "export const usable: [Field] extends [never] ? false : true = true; export const accepted: Field = result.value.code;",
+    "forbidden": "export const invalid: Field = raw;",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "ReaderProofCode"
+    }
+  },
+  {
+    "id": "unknown-operation",
+    "setup": "import type { ReaderCommand } from \"@/backend/accounts/application/reader-command/reader-command.command\";",
+    "allowed": "export const known: ReaderCommand[\"operation\"] = \"reset\";",
+    "forbidden": "export const unsupported: ReaderCommand[\"operation\"] = \"resett\";",
+    "diagnostic": {
+      "code": 2820,
+      "contains": "resett"
+    }
+  },
+  {
+    "id": "register-feedback",
+    "setup": "import type { SafeAccessQuery } from \"@/features/accounts/model/access-query/safe-access-query.contract\";",
+    "allowed": "export const valid: SafeAccessQuery = { mode: \"register\", status: \"invalid\" };",
+    "forbidden": "export const wrong: SafeAccessQuery = { mode: \"register\", status: \"sent\" };",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "sent"
+    }
+  },
+  {
+    "id": "recover-feedback",
+    "setup": "import type { SafeAccessQuery } from \"@/features/accounts/model/access-query/safe-access-query.contract\";",
+    "allowed": "export const valid: SafeAccessQuery = { mode: \"recover\", status: \"invalid\" };",
+    "forbidden": "export const wrong: SafeAccessQuery = { mode: \"recover\", status: \"confirmed\" };",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "confirmed"
+    }
+  },
+  {
+    "id": "password-limit",
+    "setup": "import type { AccessFormViewModel } from \"@/features/accounts/model/access-form/access-form.contract\";\ntype Password = Extract<AccessFormViewModel[\"fields\"][number], { id: \"password\" }>;",
+    "allowed": "export const limit: Password[\"maxLength\"] = 128;",
+    "forbidden": "export const wrong: Password[\"maxLength\"] = 254;",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "254"
+    }
+  },
+  {
+    "id": "storage-mailbox-required",
+    "setup": "import type { createPostgresAdmission } from \"@/backend/accounts/infrastructure/postgres-admission/postgres-admission.repository\";\nimport type { AdmissionBucketKey } from \"@/backend/accounts/domain/admission-windows/admission-source.contract\";\ndeclare const admission: ReturnType<typeof createPostgresAdmission>;\ntype Request = Parameters<typeof admission.admit>[0];\ndeclare const source: Request[\"trustedSource\"];\ndeclare const bucket: AdmissionBucketKey;\ndeclare const email: NonNullable<Request[\"mailbox\"]>;",
+    "allowed": "void admission.admit({operation:\"sign-in\",trustedSource:source,mailbox:email});",
+    "forbidden": "void admission.admit({operation:\"sign-in\",trustedSource:source});",
+    "diagnostic": {
+      "code": 2345,
+      "contains": "mailbox"
+    }
+  },
+  {
+    "id": "storage-raw-mailbox",
+    "setup": "import type { createPostgresAdmission } from \"@/backend/accounts/infrastructure/postgres-admission/postgres-admission.repository\";\nimport type { AdmissionBucketKey } from \"@/backend/accounts/domain/admission-windows/admission-source.contract\";\ndeclare const admission: ReturnType<typeof createPostgresAdmission>;\ntype Request = Parameters<typeof admission.admit>[0];\ndeclare const source: Request[\"trustedSource\"];\ndeclare const bucket: AdmissionBucketKey;\ndeclare const email: NonNullable<Request[\"mailbox\"]>;",
+    "allowed": "void admission.admit({operation:\"sign-in\",trustedSource:source,mailbox:email});",
+    "forbidden": "void admission.admit({operation:\"sign-in\",trustedSource:source,mailbox:\"reader@example.test\"});",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "MailboxAddress"
+    }
+  },
+  {
+    "id": "storage-raw-source",
+    "setup": "import type { createPostgresAdmission } from \"@/backend/accounts/infrastructure/postgres-admission/postgres-admission.repository\";\nimport type { AdmissionBucketKey } from \"@/backend/accounts/domain/admission-windows/admission-source.contract\";\ndeclare const admission: ReturnType<typeof createPostgresAdmission>;\ntype Request = Parameters<typeof admission.admit>[0];\ndeclare const source: Request[\"trustedSource\"];\ndeclare const bucket: AdmissionBucketKey;\ndeclare const email: NonNullable<Request[\"mailbox\"]>;",
+    "allowed": "void admission.admit({operation:\"sign-in\",trustedSource:source,mailbox:email});",
+    "forbidden": "void admission.admit({operation:\"sign-in\",trustedSource:\"192.0.2.1\",mailbox:email});",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "TrustedAdmissionSource"
+    }
+  },
+  {
+    "id": "storage-network-source",
+    "setup": "import type { createPostgresAdmission } from \"@/backend/accounts/infrastructure/postgres-admission/postgres-admission.repository\";\nimport type { AdmissionBucketKey } from \"@/backend/accounts/domain/admission-windows/admission-source.contract\";\ndeclare const admission: ReturnType<typeof createPostgresAdmission>;\ntype Request = Parameters<typeof admission.admit>[0];\ndeclare const source: Request[\"trustedSource\"];\ndeclare const bucket: AdmissionBucketKey;\ndeclare const email: NonNullable<Request[\"mailbox\"]>;",
+    "allowed": "void admission.admit({operation:\"sign-in\",trustedSource:source,mailbox:email});",
+    "forbidden": "void admission.admit({operation:\"sign-in\",trustedSource:bucket,mailbox:email});",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "TrustedAdmissionSource"
+    }
+  },
+  {
+    "id": "storage-sign-out-mailbox",
+    "setup": "import type { createPostgresAdmission } from \"@/backend/accounts/infrastructure/postgres-admission/postgres-admission.repository\";\nimport type { AdmissionBucketKey } from \"@/backend/accounts/domain/admission-windows/admission-source.contract\";\ndeclare const admission: ReturnType<typeof createPostgresAdmission>;\ntype Request = Parameters<typeof admission.admit>[0];\ndeclare const source: Request[\"trustedSource\"];\ndeclare const bucket: AdmissionBucketKey;\ndeclare const email: NonNullable<Request[\"mailbox\"]>;",
+    "allowed": "void admission.admit({operation:\"sign-in\",trustedSource:source,mailbox:email});",
+    "forbidden": "void admission.admit({operation:\"sign-out\",trustedSource:source,mailbox:email});",
+    "diagnostic": {
+      "code": 2345,
+      "contains": "mailbox"
+    }
+  },
+  {
+    "id": "storage-cleanup-mailbox",
+    "setup": "import type { createPostgresAdmission } from \"@/backend/accounts/infrastructure/postgres-admission/postgres-admission.repository\";\nimport type { AdmissionBucketKey } from \"@/backend/accounts/domain/admission-windows/admission-source.contract\";\ndeclare const admission: ReturnType<typeof createPostgresAdmission>;\ntype Request = Parameters<typeof admission.admit>[0];\ndeclare const source: Request[\"trustedSource\"];\ndeclare const bucket: AdmissionBucketKey;\ndeclare const email: NonNullable<Request[\"mailbox\"]>;",
+    "allowed": "void admission.admit({operation:\"sign-in\",trustedSource:source,mailbox:email});",
+    "forbidden": "void admission.admit({operation:\"pending-cleanup\",trustedSource:source,mailbox:email});",
+    "diagnostic": {
+      "code": 2345,
+      "contains": "mailbox"
+    }
+  },
+  {
+    "id": "policy-mailbox-required",
+    "setup": "import type { createPostgresAdmission } from \"@/backend/accounts/infrastructure/postgres-admission/postgres-admission.repository\";\nimport type { accountAdmissionWindows } from \"@/backend/accounts/domain/admission-windows/admission-windows.policy\";\nimport type { AdmissionBucketKey } from \"@/backend/accounts/domain/admission-windows/admission-source.contract\";\ntype Request = Parameters<ReturnType<typeof createPostgresAdmission>[\"admit\"]>[0];\ndeclare const email: NonNullable<Request[\"mailbox\"]>;\ndeclare const windows: typeof accountAdmissionWindows;\ndeclare const bucket: AdmissionBucketKey;",
+    "allowed": "void windows({operation:\"sign-in\",mailbox:email},bucket,50);",
+    "forbidden": "void windows({operation:\"sign-in\"},bucket,50);",
+    "diagnostic": {
+      "code": 2345,
+      "contains": "mailbox"
+    }
+  },
+  {
+    "id": "proof-reset-as-confirmation",
+    "setup": "import type { ConfirmationProof, RecoveryProof } from \"@/backend/accounts/application/mailbox-proof/mailbox-proof.port\";\ndeclare const confirmation: ConfirmationProof;\ndeclare const recovery: RecoveryProof;\ndeclare const input: Parameters<ConfirmationProof[\"completeConfirmation\"]>[0];\ndeclare const reset: Parameters<RecoveryProof[\"completeRecovery\"]>[0];",
+    "allowed": "void confirmation.completeConfirmation(input);",
+    "forbidden": "void confirmation.completeConfirmation(reset);",
+    "diagnostic": {
+      "code": 2345,
+      "contains": "confirm"
+    }
+  },
+  {
+    "id": "proof-confirmation-as-reset",
+    "setup": "import type { ConfirmationProof, RecoveryProof } from \"@/backend/accounts/application/mailbox-proof/mailbox-proof.port\";\ndeclare const confirmation: ConfirmationProof;\ndeclare const recovery: RecoveryProof;\ndeclare const input: Parameters<ConfirmationProof[\"completeConfirmation\"]>[0];\ndeclare const reset: Parameters<RecoveryProof[\"completeRecovery\"]>[0];",
+    "allowed": "void recovery.completeRecovery(reset);",
+    "forbidden": "void recovery.completeRecovery(input);",
+    "diagnostic": {
+      "code": 2345,
+      "contains": "reset"
+    }
+  },
+  {
+    "id": "register-confirmed-result",
+    "setup": "import type { presentReaderResponse } from \"@/backend/accounts/presentation/reader-response/reader-response.presenter\";\nimport type { createAccountsHttpResponse } from \"@/backend/accounts/presentation/accounts-http-response/accounts-http-response.factory\";\ndeclare const present: typeof presentReaderResponse;\ndeclare const response: typeof createAccountsHttpResponse;\ndeclare const valid: Extract<Parameters<typeof present>[0],{status:\"limited\"}>[\"retryAfterSeconds\"];",
+    "allowed": "void present({status:\"enrollment\",outcome:{operation:\"register\",status:\"sent\"}});",
+    "forbidden": "void present({status:\"enrollment\",outcome:{operation:\"register\",status:\"confirmed\"}});",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "confirmed"
+    }
+  },
+  {
+    "id": "confirm-registration-result",
+    "setup": "import type { presentReaderResponse } from \"@/backend/accounts/presentation/reader-response/reader-response.presenter\";\nimport type { createAccountsHttpResponse } from \"@/backend/accounts/presentation/accounts-http-response/accounts-http-response.factory\";\ndeclare const present: typeof presentReaderResponse;\ndeclare const response: typeof createAccountsHttpResponse;\ndeclare const valid: Extract<Parameters<typeof present>[0],{status:\"limited\"}>[\"retryAfterSeconds\"];",
+    "allowed": "void present({status:\"enrollment\",outcome:{operation:\"confirm\",status:\"confirmed\"}});",
+    "forbidden": "void present({status:\"enrollment\",outcome:{operation:\"confirm\",status:\"sent\"}});",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "sent"
+    }
+  },
+  {
+    "id": "recover-reset-result",
+    "setup": "import type { presentReaderResponse } from \"@/backend/accounts/presentation/reader-response/reader-response.presenter\";\nimport type { createAccountsHttpResponse } from \"@/backend/accounts/presentation/accounts-http-response/accounts-http-response.factory\";\ndeclare const present: typeof presentReaderResponse;\ndeclare const response: typeof createAccountsHttpResponse;\ndeclare const valid: Extract<Parameters<typeof present>[0],{status:\"limited\"}>[\"retryAfterSeconds\"];",
+    "allowed": "void present({status:\"recovery\",outcome:{operation:\"recover\",status:\"sent\"}});",
+    "forbidden": "void present({status:\"recovery\",outcome:{operation:\"recover\",status:\"password-reset\"}});",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "password-reset"
+    }
+  },
+  {
+    "id": "reset-recover-result",
+    "setup": "import type { presentReaderResponse } from \"@/backend/accounts/presentation/reader-response/reader-response.presenter\";\nimport type { createAccountsHttpResponse } from \"@/backend/accounts/presentation/accounts-http-response/accounts-http-response.factory\";\ndeclare const present: typeof presentReaderResponse;\ndeclare const response: typeof createAccountsHttpResponse;\ndeclare const valid: Extract<Parameters<typeof present>[0],{status:\"limited\"}>[\"retryAfterSeconds\"];",
+    "allowed": "void present({status:\"recovery\",outcome:{operation:\"reset\",status:\"password-reset\"}});",
+    "forbidden": "void present({status:\"recovery\",outcome:{operation:\"reset\",status:\"sent\"}});",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "sent"
+    }
+  },
+  {
+    "id": "presenter-raw-retry",
+    "setup": "import type { presentReaderResponse } from \"@/backend/accounts/presentation/reader-response/reader-response.presenter\";\nimport type { createAccountsHttpResponse } from \"@/backend/accounts/presentation/accounts-http-response/accounts-http-response.factory\";\ndeclare const present: typeof presentReaderResponse;\ndeclare const response: typeof createAccountsHttpResponse;\ndeclare const valid: Extract<Parameters<typeof present>[0],{status:\"limited\"}>[\"retryAfterSeconds\"];",
+    "allowed": "void present({status:\"limited\",retryAfterSeconds:valid});",
+    "forbidden": "void present({status:\"limited\",retryAfterSeconds:-1});",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "AdmissionRetrySeconds"
+    }
+  },
+  {
+    "id": "response-raw-retry",
+    "setup": "import type { presentReaderResponse } from \"@/backend/accounts/presentation/reader-response/reader-response.presenter\";\nimport type { createAccountsHttpResponse } from \"@/backend/accounts/presentation/accounts-http-response/accounts-http-response.factory\";\ndeclare const present: typeof presentReaderResponse;\ndeclare const response: typeof createAccountsHttpResponse;\ndeclare const valid: Extract<Parameters<typeof present>[0],{status:\"limited\"}>[\"retryAfterSeconds\"];",
+    "allowed": "void response({kind:\"limited\",retryAfterSeconds:valid});",
+    "forbidden": "void response({kind:\"limited\",retryAfterSeconds:1.5});",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "AdmissionRetrySeconds"
+    }
+  },
+  {
+    "id": "availability-missing-mode",
+    "setup": "import type { AccessAvailability } from \"@/shared/core/accounts/access-availability.contract\";\nimport type { AccessAvailability as Server } from \"@/backend/accounts/composition/reader-enrollment-access/reader-access-availability.contract\";\nimport type { AccessAvailability as Client } from \"@/features/accounts/model/access-screen/access-availability.contract\";\ntype Equal<L,R> = (<T>() => T extends L ? 1 : 2) extends (<T>() => T extends R ? 1 : 2) ? true : false;\nconst valid = { register:\"closed\",confirm:\"closed\",\"sign-in\":\"open\",recover:\"unavailable\",reset:\"open\" } satisfies AccessAvailability;",
+    "allowed": "export const consistent: Equal<Server,Client> & Equal<Server,AccessAvailability> = true; export const ready: AccessAvailability = valid;",
+    "forbidden": "export const incomplete: AccessAvailability = {register:\"closed\",confirm:\"open\",\"sign-in\":\"open\",recover:\"open\"};",
+    "diagnostic": {
+      "code": 2741,
+      "contains": "reset"
+    }
+  },
+  {
+    "id": "availability-sign-in-closed",
+    "setup": "import type { AccessAvailability } from \"@/shared/core/accounts/access-availability.contract\";\nimport type { AccessAvailability as Server } from \"@/backend/accounts/composition/reader-enrollment-access/reader-access-availability.contract\";\nimport type { AccessAvailability as Client } from \"@/features/accounts/model/access-screen/access-availability.contract\";\ntype Equal<L,R> = (<T>() => T extends L ? 1 : 2) extends (<T>() => T extends R ? 1 : 2) ? true : false;\nconst valid = { register:\"closed\",confirm:\"closed\",\"sign-in\":\"open\",recover:\"unavailable\",reset:\"open\" } satisfies AccessAvailability;",
+    "allowed": "export const consistent: Equal<Server,Client> & Equal<Server,AccessAvailability> = true; export const ready: AccessAvailability = valid;",
+    "forbidden": "export const closed: AccessAvailability = {...valid,\"sign-in\":\"closed\"};",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "closed"
+    }
+  },
+  {
+    "id": "availability-recover-closed",
+    "setup": "import type { AccessAvailability } from \"@/shared/core/accounts/access-availability.contract\";\nimport type { AccessAvailability as Server } from \"@/backend/accounts/composition/reader-enrollment-access/reader-access-availability.contract\";\nimport type { AccessAvailability as Client } from \"@/features/accounts/model/access-screen/access-availability.contract\";\ntype Equal<L,R> = (<T>() => T extends L ? 1 : 2) extends (<T>() => T extends R ? 1 : 2) ? true : false;\nconst valid = { register:\"closed\",confirm:\"closed\",\"sign-in\":\"open\",recover:\"unavailable\",reset:\"open\" } satisfies AccessAvailability;",
+    "allowed": "export const consistent: Equal<Server,Client> & Equal<Server,AccessAvailability> = true; export const ready: AccessAvailability = valid;",
+    "forbidden": "export const closed: AccessAvailability = {...valid,\"recover\":\"closed\"};",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "closed"
+    }
+  },
+  {
+    "id": "availability-reset-closed",
+    "setup": "import type { AccessAvailability } from \"@/shared/core/accounts/access-availability.contract\";\nimport type { AccessAvailability as Server } from \"@/backend/accounts/composition/reader-enrollment-access/reader-access-availability.contract\";\nimport type { AccessAvailability as Client } from \"@/features/accounts/model/access-screen/access-availability.contract\";\ntype Equal<L,R> = (<T>() => T extends L ? 1 : 2) extends (<T>() => T extends R ? 1 : 2) ? true : false;\nconst valid = { register:\"closed\",confirm:\"closed\",\"sign-in\":\"open\",recover:\"unavailable\",reset:\"open\" } satisfies AccessAvailability;",
+    "allowed": "export const consistent: Equal<Server,Client> & Equal<Server,AccessAvailability> = true; export const ready: AccessAvailability = valid;",
+    "forbidden": "export const closed: AccessAvailability = {...valid,\"reset\":\"closed\"};",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "closed"
+    }
+  },
+  {
+    "id": "registration-handler-result",
+    "setup": "import type { EnrollmentUseCase } from \"@/backend/accounts/application/enrollment/enrollment.use-case\";",
+    "allowed": "export const good: EnrollmentUseCase[\"register\"] = async () => ({operation:\"register\",status:\"sent\"});",
+    "forbidden": "export const bad: EnrollmentUseCase[\"register\"] = async () => ({operation:\"confirm\",status:\"confirmed\"});",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "\"confirm\""
+    }
+  },
+  {
+    "id": "confirmation-handler-result",
+    "setup": "import type { EnrollmentUseCase } from \"@/backend/accounts/application/enrollment/enrollment.use-case\";",
+    "allowed": "export const good: EnrollmentUseCase[\"confirm\"] = async () => ({operation:\"confirm\",status:\"confirmed\"});",
+    "forbidden": "export const bad: EnrollmentUseCase[\"confirm\"] = async () => ({operation:\"register\",status:\"sent\"});",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "\"register\""
+    }
+  },
+  {
+    "id": "recovery-handler-result",
+    "setup": "import type { PasswordRecovery } from \"@/backend/accounts/application/password-recovery/password-recovery.use-case\";",
+    "allowed": "export const good: PasswordRecovery[\"recover\"] = async () => ({operation:\"recover\",status:\"sent\"});",
+    "forbidden": "export const bad: PasswordRecovery[\"recover\"] = async () => ({operation:\"reset\",status:\"password-reset\"});",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "\"reset\""
+    }
+  },
+  {
+    "id": "reset-handler-result",
+    "setup": "import type { PasswordRecovery } from \"@/backend/accounts/application/password-recovery/password-recovery.use-case\";",
+    "allowed": "export const good: PasswordRecovery[\"reset\"] = async () => ({operation:\"reset\",status:\"password-reset\"});",
+    "forbidden": "export const bad: PasswordRecovery[\"reset\"] = async () => ({operation:\"recover\",status:\"sent\"});",
+    "diagnostic": {
+      "code": 2322,
+      "contains": "\"recover\""
+    }
+  }
+]

@@ -1,0 +1,52 @@
+id: action-pure-delegator
+valid:
+  - |
+    "use server";
+    import { submitPreferences } from "@/backend/preferences/composition/submit-preferences.composition";
+    type FormState = Awaited<ReturnType<typeof submitPreferences>>;
+    export const saveAction = async (_previousState: FormState, input: FormData): Promise<FormState> =>
+      submitPreferences(input);
+  - |
+    'use server';
+    import { submitPreferences } from "@/backend/preferences/composition/submit-preferences.composition";
+    import type { FormState } from "@/shared/core/form-state.type";
+    export const saveAction = async (data: FormData): Promise<FormState> => {
+      // Only delegation is performed here.
+      return submitPreferences(data);
+    };
+invalid:
+  - |
+    import { submitPreferences } from "@/backend/preferences/composition/submit-preferences.composition";
+    export const saveAction = async (input: FormData) => {
+      audit();
+      return submitPreferences(input);
+    };
+  - |
+    import { submitPreferences } from "@/backend/preferences/composition/submit-preferences.composition";
+    export const saveAction = async (input: FormData) =>
+      isValid(input) ? submitPreferences(input) : reject(input);
+  - |
+    import { submitPreferences } from "@/backend/preferences/composition/submit-preferences.composition";
+    export const saveAction = async (input: FormData) => submitPreferences(transform(input));
+  - |
+    import { submitWrong } from "some-package";
+    export const saveAction = async (input: FormData) => submitWrong(input);
+  - |
+    export const saveAction = async (input: FormData) => submitMissing(input);
+  - |
+    import { submitPreferences } from "@/backend/preferences/composition/submit-preferences.composition";
+    export const saveAction = async (input: FormData, previous: FormData) => submitPreferences(other);
+  - |
+    import { submitWrong } from "some-package";
+    import { somethingElse } from "@/backend/preferences/composition/submit-preferences.composition";
+    export const saveAction = async (input: FormData) => submitWrong(input);
+  - |
+    import { submitPreferences } from "@/backend/preferences/composition/submit-preferences.composition";
+    export const saveAction = async (input: FormData) => {
+      return submitPreferences(input);
+      runOtherCode();
+    };
+  - |
+    import "@/backend/preferences/composition/side-effect.composition";
+    import { submitPreferences } from "@/backend/preferences/composition/submit-preferences.composition";
+    export const saveAction = async (input: FormData) => submitPreferences(input);

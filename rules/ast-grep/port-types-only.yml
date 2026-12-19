@@ -1,0 +1,24 @@
+id: port-types-only
+language: TypeScript
+files:
+  - src/**/*.port.ts
+severity: error
+message: Declare port contracts with types or interfaces and use type-only imports and re-exports.
+rule:
+  kind: program
+  has:
+    not:
+      any:
+        - kind: comment
+        - kind: type_alias_declaration
+        - kind: interface_declaration
+        - kind: import_statement
+          regex: ^import\s+type\b
+          not:
+            regex: ^import\s+type\s+from\b
+        - kind: export_statement
+          regex: ^export\s+type\b
+        - kind: export_statement
+          has:
+            field: declaration
+            kind: interface_declaration

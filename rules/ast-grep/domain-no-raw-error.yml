@@ -1,0 +1,18 @@
+id: domain-no-raw-error
+language: TypeScript
+files:
+  - src/**/domain/**/*.ts
+ignores:
+  - src/**/*.test.ts
+severity: error
+message: Throw a dedicated domain error for a violated invariant or return a typed result for an expected rejection.
+rule:
+  kind: throw_statement
+  has:
+    stopBy:
+      not: { kind: parenthesized_expression }
+    any:
+      - pattern: new Error($$$ARGS)
+      - pattern: new globalThis.Error($$$ARGS)
+      - pattern: Error($$$ARGS)
+      - pattern: globalThis.Error($$$ARGS)

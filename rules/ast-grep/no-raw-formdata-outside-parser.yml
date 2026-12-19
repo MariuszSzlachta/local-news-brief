@@ -1,0 +1,39 @@
+id: no-raw-formdata-outside-parser
+language: TypeScript
+files:
+  - src/**/*.ts
+ignores:
+  - src/**/*.parser.ts
+  - src/**/*.test.ts
+severity: error
+message: Read fields from a FormData parameter in a dedicated form parser.
+rule:
+  all:
+    - any:
+        - pattern: $FORM.get($$$ARGS)
+        - pattern: $FORM.getAll($$$ARGS)
+        - pattern: $FORM["get"]($$$ARGS)
+        - pattern: $FORM["getAll"]($$$ARGS)
+    - inside:
+        all:
+          - matches: callable
+          - has:
+              field: parameters
+              has:
+                kind: required_parameter
+                all:
+                  - has:
+                      field: pattern
+                      pattern: $FORM
+                  - has:
+                      field: type
+                      regex: ^:\s*FormData$
+        stopBy:
+          matches: callable
+utils:
+  callable:
+    any:
+      - kind: arrow_function
+      - kind: function_expression
+      - kind: function_declaration
+      - kind: method_definition

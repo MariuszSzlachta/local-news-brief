@@ -1,0 +1,19 @@
+{
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#skill-routing": "./shared/routing/skill-routing.ts",
+    "#architecture-boundaries": "./shared/architecture-boundaries.ts",
+    "#file-naming": "./shared/file-naming.ts",
+    "#backend-name-verifier": "./backend/name-backend-file/scripts/verify.ts",
+    "#frontend-name-verifier": "./frontend/name-frontend-file/scripts/verify.ts",
+    "#oxlint-fixture": "./shared/oxlint-fixture.ts",
+    "#implementation-journal": "./shared/implementation/journal/session-journal.ts",
+    "#implementation-fingerprint": "./shared/implementation/fingerprint/scope-fingerprint.ts",
+    "#implementation-schema": "./shared/implementation/schema/session-schema.ts",
+    "#implementation-output": "./shared/implementation/report/session-output.ts",
+    "#implementation-retrospective": "./shared/implementation/retrospective/read-retrospective.ts",
+    "#phase-plan": "./shared/implementation/read-phase-plan.ts",
+    "#feature-plan-check": "./shared/implementation/check-feature-plan.ts"
+  }
+}

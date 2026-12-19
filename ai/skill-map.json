@@ -1,0 +1,927 @@
+{
+  "schemaVersion": 1,
+  "skills": {
+    "trace-contract-flow": {
+      "area": "shared",
+      "verifier": "journal"
+    },
+    "decode-runtime-settings": {
+      "area": "backend",
+      "verifier": "journal"
+    },
+    "implement-accounts-boundary": {
+      "area": "backend",
+      "verifier": "journal"
+    },
+    "bound-persistent-work": {
+      "area": "backend",
+      "verifier": "journal"
+    },
+    "prepare-screen-state": {
+      "area": "frontend",
+      "verifier": "journal"
+    },
+    "record-agent-session": {
+      "area": "shared",
+      "verifier": "journal"
+    },
+    "implement-in-loop": {
+      "area": "shared",
+      "verifier": "journal"
+    },
+    "resolve-required-skills": {
+      "area": "shared",
+      "verifier": "journal"
+    },
+    "record-implementation-decision": {
+      "area": "shared",
+      "verifier": "journal"
+    },
+    "record-review-round": {
+      "area": "shared",
+      "verifier": "journal"
+    },
+    "close-agent-session": {
+      "area": "shared",
+      "verifier": "journal"
+    },
+    "verify-structured-session-output": {
+      "area": "shared",
+      "verifier": "journal"
+    },
+    "verify-visual-snapshot": {
+      "area": "frontend",
+      "verifier": "verify:visual-snapshot"
+    },
+    "implement-aggregate": {
+      "area": "backend",
+      "verifier": "journal"
+    },
+    "implement-background-job": {
+      "area": "backend",
+      "verifier": "journal"
+    },
+    "implement-model-boundary": {
+      "area": "backend",
+      "verifier": "journal"
+    },
+    "authorize-metered-operation": {
+      "area": "backend",
+      "verifier": "journal"
+    },
+    "implement-entity": {
+      "area": "backend",
+      "verifier": "journal"
+    },
+    "implement-read-query": {
+      "area": "backend",
+      "verifier": "journal"
+    },
+    "implement-repository": {
+      "area": "backend",
+      "verifier": "journal"
+    },
+    "implement-server-action": {
+      "area": "backend",
+      "verifier": "journal"
+    },
+    "implement-value-object": {
+      "area": "backend",
+      "verifier": "journal"
+    },
+    "render-form": {
+      "area": "frontend",
+      "verifier": "journal"
+    },
+    "render-generated-answer": {
+      "area": "frontend",
+      "verifier": "journal"
+    },
+    "map-boundary-model": {
+      "area": "shared",
+      "verifier": "journal"
+    },
+    "design-responsibility-boundaries": {
+      "area": "shared",
+      "verifier": "journal"
+    },
+    "design-semantic-contracts": {
+      "area": "shared",
+      "verifier": "journal"
+    },
+    "classify-external-outcomes": {
+      "area": "backend",
+      "verifier": "journal"
+    },
+    "evaluate-existing-solutions": {
+      "area": "shared",
+      "verifier": "journal"
+    },
+    "verify-query-cost-and-progress": {
+      "area": "backend",
+      "verifier": "journal"
+    },
+    "prove-regression-coverage": {
+      "area": "shared",
+      "verifier": "journal"
+    },
+    "write-mutation-tests": {
+      "area": "shared",
+      "verifier": "journal"
+    }
+  },
+  "checks": {
+    "verify-one-source-export": {
+      "area": "shared",
+      "verifier": "verify:one-export"
+    },
+    "verify-one-module-const": {
+      "area": "shared",
+      "verifier": "verify:module-const"
+    },
+    "verify-unit-layout": {
+      "area": "shared",
+      "verifier": "verify:unit-layout"
+    },
+    "verify-custom-type-guard": {
+      "area": "shared",
+      "verifier": "verify:type-guard"
+    },
+    "verify-refined-primitive": {
+      "area": "shared",
+      "verifier": "verify:refined-primitive"
+    },
+    "verify-boundary-mapping": {
+      "area": "shared",
+      "verifier": "verify:dto-mapper"
+    },
+    "verify-unit-test-cases": {
+      "area": "shared",
+      "verifier": "verify:unit-cases"
+    },
+    "name-backend-file": {
+      "area": "backend",
+      "verifier": "$PWD/ai/skills/backend/name-backend-file/scripts/verify.ts"
+    },
+    "verify-boundary-decoder": {
+      "area": "backend",
+      "verifier": "verify:decoder-contract"
+    },
+    "name-frontend-file": {
+      "area": "frontend",
+      "verifier": "$PWD/ai/skills/frontend/name-frontend-file/scripts/verify.ts"
+    }
+  },
+  "roles": {
+    "implementer": [
+      "record-agent-session",
+      "implement-in-loop",
+      "resolve-required-skills",
+      "record-implementation-decision",
+      "record-review-round",
+      "close-agent-session",
+      "verify-structured-session-output"
+    ],
+    "reviewer": [
+      "record-agent-session",
+      "record-implementation-decision",
+      "record-review-round",
+      "close-agent-session"
+    ],
+    "support": [
+      "record-agent-session",
+      "close-agent-session"
+    ]
+  },
+  "operations": {
+    "implement": {
+      "description": "Implement the approved source scope.",
+      "skills": []
+    },
+    "name-backend-unit": {
+      "description": "Choose the role-specific backend filename.",
+      "skills": [
+        "name-backend-file"
+      ]
+    },
+    "name-frontend-unit": {
+      "description": "Choose the role-specific frontend filename.",
+      "skills": [
+        "name-frontend-file"
+      ]
+    },
+    "place-unit": {
+      "description": "Create a role-named source and its colocated test.",
+      "skills": [
+        "verify-unit-layout"
+      ]
+    },
+    "set-public-export": {
+      "description": "Change an application-owned source unit's public symbol.",
+      "skills": [
+        "verify-one-source-export"
+      ]
+    },
+    "change-module-const": {
+      "description": "Add or change an application-owned module-scope const.",
+      "skills": [
+        "verify-one-module-const"
+      ]
+    },
+    "change-imports": {
+      "description": "Edit module specifiers or aliases.",
+      "skills": []
+    },
+    "change-backend-sort": {
+      "description": "Sort an array in backend code.",
+      "skills": []
+    },
+    "change-frontend-sort": {
+      "description": "Sort an array in frontend code.",
+      "skills": []
+    },
+    "define-pattern": {
+      "description": "Define an application regular expression.",
+      "skills": []
+    },
+    "define-type-guard": {
+      "description": "Add or update a custom type guard.",
+      "skills": [
+        "verify-custom-type-guard"
+      ]
+    },
+    "refine-primitive": {
+      "description": "Add or update a refined primitive.",
+      "skills": [
+        "verify-refined-primitive"
+      ]
+    },
+    "change-effect-dependencies": {
+      "description": "Add or update React hook dependencies.",
+      "skills": []
+    },
+    "decode-boundary-input": {
+      "description": "Implement a decoder at a data boundary.",
+      "skills": [
+        "verify-boundary-decoder"
+      ]
+    },
+    "map-boundary-dto": {
+      "description": "Implement a mapper for a DTO or view model.",
+      "skills": [
+        "verify-boundary-mapping",
+        "map-boundary-model"
+      ]
+    },
+    "write-fetch-client": {
+      "description": "Implement communication with an external boundary.",
+      "skills": []
+    },
+    "compose-hook": {
+      "description": "Compose a frontend workflow through a React hook.",
+      "skills": []
+    },
+    "render-leaf-component": {
+      "description": "Implement an individual presentation component or form.",
+      "skills": []
+    },
+    "test-unit-behavior": {
+      "description": "Add required test cases for one logic unit.",
+      "skills": [
+        "verify-unit-test-cases",
+        "prove-regression-coverage",
+        "write-mutation-tests"
+      ]
+    },
+    "verify-visual-state": {
+      "description": "Compare one UI state to its approved baseline.",
+      "skills": [
+        "verify-visual-snapshot"
+      ]
+    },
+    "deliver-rule": {
+      "description": "Add a focused automated quality check.",
+      "skills": []
+    },
+    "implement-aggregate": {
+      "description": "Implement a domain aggregate.",
+      "skills": [
+        "implement-aggregate"
+      ]
+    },
+    "implement-background-job": {
+      "description": "Implement a persisted background operation.",
+      "skills": [
+        "implement-background-job"
+      ]
+    },
+    "implement-model-boundary": {
+      "description": "Prepare a scoped AI request or model capability.",
+      "skills": [
+        "implement-model-boundary"
+      ]
+    },
+    "authorize-metered-operation": {
+      "description": "Authorize and account for a paid provider operation.",
+      "skills": [
+        "authorize-metered-operation"
+      ]
+    },
+    "render-generated-answer": {
+      "description": "Render generated text and verified citations.",
+      "skills": [
+        "render-generated-answer"
+      ]
+    },
+    "implement-entity": {
+      "description": "Implement a domain entity.",
+      "skills": [
+        "implement-entity"
+      ]
+    },
+    "implement-read-query": {
+      "description": "Implement a direct backend list read.",
+      "skills": [
+        "implement-read-query"
+      ]
+    },
+    "implement-repository": {
+      "description": "Implement a durable entity repository.",
+      "skills": [
+        "implement-repository"
+      ]
+    },
+    "implement-server-action": {
+      "description": "Implement a protected form mutation entry.",
+      "skills": [
+        "implement-server-action"
+      ]
+    },
+    "implement-value-object": {
+      "description": "Implement an immutable domain value.",
+      "skills": [
+        "implement-value-object"
+      ]
+    },
+    "render-form": {
+      "description": "Render a prepared form.",
+      "skills": [
+        "render-form"
+      ]
+    },
+    "design-responsibility-boundaries": {
+      "description": "Design responsibility boundaries.",
+      "skills": [
+        "design-responsibility-boundaries"
+      ]
+    },
+    "design-semantic-contracts": {
+      "description": "Design semantic contracts.",
+      "skills": [
+        "design-semantic-contracts"
+      ]
+    },
+    "classify-external-outcomes": {
+      "description": "Classify external outcomes.",
+      "skills": [
+        "classify-external-outcomes"
+      ]
+    },
+    "evaluate-existing-solutions": {
+      "description": "Evaluate existing solutions.",
+      "skills": [
+        "evaluate-existing-solutions"
+      ]
+    },
+    "verify-query-cost-and-progress": {
+      "description": "Verify query cost and progress.",
+      "skills": [
+        "verify-query-cost-and-progress"
+      ]
+    },
+    "prove-regression-coverage": {
+      "description": "Prove regression coverage.",
+      "skills": [
+        "prove-regression-coverage"
+      ]
+    },
+    "write-mutation-tests": {
+      "description": "Write mutation tests.",
+      "skills": [
+        "write-mutation-tests"
+      ]
+    }
+  },
+  "paths": [
+    {
+      "match": "src/**/*.ts",
+      "skill": "trace-contract-flow",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/**/*.tsx",
+      "skill": "trace-contract-flow",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "tests/**/*.test.ts",
+      "skill": "trace-contract-flow",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "tests/**/*.test.mts",
+      "skill": "trace-contract-flow",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "scripts/**/*.mts",
+      "skill": "trace-contract-flow",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "db/migrations/**/*.sql",
+      "skill": "trace-contract-flow",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/*/infrastructure/**/*.config.ts",
+      "skill": "decode-runtime-settings",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/shared/backend/**/*.config.ts",
+      "skill": "decode-runtime-settings",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/*/composition/**/*.composition.ts",
+      "skill": "decode-runtime-settings",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "scripts/prune-accounts.mts",
+      "skill": "decode-runtime-settings",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/features/accounts/**/*.tsx",
+      "skill": "implement-accounts-boundary",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/app/access/**/*.ts",
+      "skill": "implement-accounts-boundary",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/app/account/**/*.ts",
+      "skill": "implement-accounts-boundary",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "tests/accounts/**/*.test.ts",
+      "skill": "implement-accounts-boundary",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/accounts/**/*.ts",
+      "skill": "implement-accounts-boundary",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/features/accounts/**/*.ts",
+      "skill": "implement-accounts-boundary",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/app/api/accounts/**/*.ts",
+      "skill": "implement-accounts-boundary",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/app/account/**/*.tsx",
+      "skill": "implement-accounts-boundary",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/app/access/**/*.tsx",
+      "skill": "implement-accounts-boundary",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/shared/core/routing/accounts-routes/**/*.ts",
+      "skill": "implement-accounts-boundary",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "tests/accounts/**/*.test.mts",
+      "skill": "implement-accounts-boundary",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "scripts/prune-accounts.mts",
+      "skill": "implement-accounts-boundary",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "db/migrations/001-accounts.sql",
+      "skill": "implement-accounts-boundary",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "tests/contracts/accounts-form.json",
+      "skill": "implement-accounts-boundary",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/*/infrastructure/**/*.repository.ts",
+      "skill": "bound-persistent-work",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/*/infrastructure/**/*.adapter.ts",
+      "skill": "bound-persistent-work",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/*/application/**/*.query.ts",
+      "skill": "bound-persistent-work",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/**/*.job.ts",
+      "skill": "bound-persistent-work",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/shared/backend/**/*.repository.ts",
+      "skill": "bound-persistent-work",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "scripts/**/*.mts",
+      "skill": "bound-persistent-work",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "db/migrations/**/*.sql",
+      "skill": "bound-persistent-work",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "tests/accounts/accounts-db.test.mts",
+      "skill": "bound-persistent-work",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/features/*/model/**/*.ts",
+      "skill": "prepare-screen-state",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/features/*/ui/**/*.tsx",
+      "skill": "prepare-screen-state",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/shared/frontend/**/*.tsx",
+      "skill": "prepare-screen-state",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/app/**/*.tsx",
+      "skill": "prepare-screen-state",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "tests/accounts/accounts-browser.test.mts",
+      "skill": "prepare-screen-state",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/*/infrastructure/ai/**/*.adapter.ts",
+      "skill": "implement-model-boundary",
+      "inputPosition": -1,
+      "architectureArea": "backend"
+    },
+    {
+      "match": "src/shared/backend/ai/**/*.adapter.ts",
+      "skill": "implement-model-boundary",
+      "inputPosition": -1,
+      "architectureArea": "backend"
+    },
+    {
+      "match": "src/features/*/ui/answers/**/*.component.tsx",
+      "skill": "render-generated-answer",
+      "inputPosition": -1,
+      "architectureArea": "frontend"
+    },
+    {
+      "match": "src/shared/frontend/ui/answers/**/*.component.tsx",
+      "skill": "render-generated-answer",
+      "inputPosition": -1,
+      "architectureArea": "frontend"
+    },
+    {
+      "match": "src/backend/**/*.aggregate.ts",
+      "skill": "implement-aggregate",
+      "inputPosition": -1,
+      "architectureArea": "backend"
+    },
+    {
+      "match": "src/backend/**/*.entity.ts",
+      "skill": "implement-entity",
+      "inputPosition": -1,
+      "architectureArea": "backend"
+    },
+    {
+      "match": "src/backend/**/*.vo.ts",
+      "skill": "implement-value-object",
+      "inputPosition": -1,
+      "architectureArea": "backend"
+    },
+    {
+      "match": "src/shared/core/**/*.vo.ts",
+      "skill": "implement-value-object",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/**/*.form.tsx",
+      "skill": "render-form",
+      "inputPosition": -1,
+      "architectureArea": "frontend"
+    },
+    {
+      "match": "src/backend/**/*.mapper.ts",
+      "skill": "verify-boundary-mapping",
+      "inputPosition": 0,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/features/**/*.mapper.ts",
+      "skill": "verify-boundary-mapping",
+      "inputPosition": 0,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/shared/backend/**/*.mapper.ts",
+      "skill": "verify-boundary-mapping",
+      "inputPosition": 0,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/shared/frontend/**/*.mapper.ts",
+      "skill": "verify-boundary-mapping",
+      "inputPosition": 0,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/app/**/*.mapper.ts",
+      "skill": "verify-boundary-mapping",
+      "inputPosition": 0,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/*/presentation/**/*.parser.ts",
+      "skill": "verify-boundary-decoder",
+      "inputPosition": 0,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/*/presentation/**/*.schema.ts",
+      "skill": "verify-boundary-decoder",
+      "inputPosition": 0,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/*/presentation/**/*.validator.ts",
+      "skill": "verify-boundary-decoder",
+      "inputPosition": 0,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/*/infrastructure/**/*.parser.ts",
+      "skill": "verify-boundary-decoder",
+      "inputPosition": 0,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/*/infrastructure/**/*.schema.ts",
+      "skill": "verify-boundary-decoder",
+      "inputPosition": 0,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/docs/visual/**/*.png",
+      "skill": "verify-visual-snapshot",
+      "inputPosition": 0,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/**/*.ts",
+      "skill": "design-responsibility-boundaries",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/features/**/*.ts",
+      "skill": "design-responsibility-boundaries",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/features/**/*.tsx",
+      "skill": "design-responsibility-boundaries",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "scripts/**/*.mts",
+      "skill": "design-responsibility-boundaries",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/**/*.ts",
+      "skill": "design-semantic-contracts",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/features/**/*.ts",
+      "skill": "design-semantic-contracts",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/shared/core/**/*.ts",
+      "skill": "design-semantic-contracts",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/*/infrastructure/**/*.adapter.ts",
+      "skill": "classify-external-outcomes",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/*/infrastructure/**/*.client.ts",
+      "skill": "classify-external-outcomes",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/*/infrastructure/**/*.config.ts",
+      "skill": "classify-external-outcomes",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/**/*.parser.ts",
+      "skill": "evaluate-existing-solutions",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/**/*.validator.ts",
+      "skill": "evaluate-existing-solutions",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/**/*.rule.ts",
+      "skill": "evaluate-existing-solutions",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/**/*.config.ts",
+      "skill": "evaluate-existing-solutions",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/**/*.adapter.ts",
+      "skill": "evaluate-existing-solutions",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/**/*.repository.ts",
+      "skill": "verify-query-cost-and-progress",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/backend/**/*.query.ts",
+      "skill": "verify-query-cost-and-progress",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "scripts/**/*.mts",
+      "skill": "verify-query-cost-and-progress",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "db/migrations/**/*.sql",
+      "skill": "verify-query-cost-and-progress",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "tests/accounts/accounts-db.test.mts",
+      "skill": "verify-query-cost-and-progress",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/**/*.test.ts",
+      "skill": "prove-regression-coverage",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/**/*.test.tsx",
+      "skill": "prove-regression-coverage",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "tests/**/*.test.mts",
+      "skill": "prove-regression-coverage",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "tests/**/*.test.ts",
+      "skill": "prove-regression-coverage",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/**/*.test.ts",
+      "skill": "write-mutation-tests",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "src/**/*.test.tsx",
+      "skill": "write-mutation-tests",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "tests/**/*.test.mts",
+      "skill": "write-mutation-tests",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    },
+    {
+      "match": "tests/**/*.test.ts",
+      "skill": "write-mutation-tests",
+      "inputPosition": -1,
+      "architectureArea": "any"
+    }
+  ]
+}

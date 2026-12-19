@@ -1,0 +1,34 @@
+id: ui-no-jsx-early-return
+language: Tsx
+files:
+  - src/**/*.form.tsx
+  - src/**/*.card.tsx
+severity: error
+message: Select screen-level loading and error states in the parent and keep the form or card visible when controls show feedback.
+rule:
+  kind: return_statement
+  inside:
+    kind: if_statement
+    stopBy:
+      any:
+        - kind: arrow_function
+        - kind: function_expression
+        - kind: function_declaration
+        - kind: method_definition
+  has:
+    stopBy:
+      not: { kind: parenthesized_expression }
+    any:
+      - kind: jsx_self_closing_element
+        has:
+          field: name
+          matches: fallback
+      - kind: jsx_element
+        has:
+          kind: jsx_opening_element
+          has:
+            field: name
+            matches: fallback
+utils:
+  fallback:
+    regex: ^(?:[A-Z]\w*\.)*(?:[A-Z]\w*)?(?:Loading|Loader|Spinner|Skeleton|ErrorPage|ErrorScreen|ErrorState|ErrorFallback)$

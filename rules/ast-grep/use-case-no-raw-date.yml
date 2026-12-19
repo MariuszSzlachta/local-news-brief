@@ -1,0 +1,15 @@
+id: use-case-no-raw-date
+language: TypeScript
+files:
+  - src/**/*.use-case.ts
+  - src/**/*.query.ts
+severity: error
+message: Use a domain value object or an injected clock for date construction and current time.
+rule:
+  any:
+    - pattern: new Date($$$ARGS)
+    - pattern: Date.now()
+    - pattern: Date["now"]()
+    - pattern: new globalThis.Date($$$ARGS)
+    - pattern: globalThis.Date.now()
+    - pattern: globalThis.Date["now"]()

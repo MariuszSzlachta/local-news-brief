@@ -1,0 +1,19 @@
+id: no-generic-helpers
+language: TypeScript
+files:
+  - 'src/**/{utils,helpers}/**/*.ts'
+  - 'src/**/*.{util,helper}.ts'
+severity: error
+message: Use Remeda or native APIs for generic operations. Put business rules in an entity or a purpose-named domain module.
+rule:
+  kind: program
+---
+id: no-generic-helpers-tsx
+language: Tsx
+files:
+  - 'src/**/{utils,helpers}/**/*.tsx'
+  - 'src/**/*.{util,helper}.tsx'
+severity: error
+message: Use Remeda or native APIs for generic operations. Put business rules in an entity or a purpose-named domain module.
+rule:
+  kind: program

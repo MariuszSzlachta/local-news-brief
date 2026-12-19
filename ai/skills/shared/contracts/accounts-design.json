@@ -1,0 +1,93 @@
+[
+  {
+    "group": "A",
+    "owner": "Identity and session adapters",
+    "contract": "Decode the complete provider response in the responsible adapter. Prepare an immutable outer issue or clear artifact on the same request before returning a confirmed semantic outcome. The application preserves the opaque receipt through admission and reservation; the HTTP responder emits only an artifact of the matching success kind. The pinned proof profile has eight ASCII decimal digits, five attempts per issued proof and a 600-second lifetime starting at issuance. The adapter and form schema project that one profile; SMTP acceptance is a separate observation.",
+    "alternatives": [
+      "Derive success from status",
+      "Rewrite identity storage",
+      "Pass candidate cookie strings through the business use case",
+      "Use a mutable transport stash updated by an SDK callback"
+    ],
+    "reuse": "Use pinned provider contracts, a shared typed cookie profile and Zod. Test the actual Better Auth parser against duplicates, exact flags, malformed ages and preserved percent escapes. A permissive parser that loses those facts needs a stricter decoder at this boundary.",
+    "forbidden": "HTTP status in domain, cookie parsing in application",
+    "impossible": "Rejected before effects and lost acknowledgement cannot be the same state.",
+    "failure": "Separate definite rejection before any protected write, committed persistence with a valid prepared receipt, committed persistence with an invalid or failed receipt, and unknown persistence. Reservation finalization is independently confirmed or unresolved, and successful HTTP emission does not prove browser receipt. Preserve or reconcile the affected record based on proven side effects and never replay credential effects automatically.",
+    "cost": "Bound input bytes and provider deadlines. Observe mailbox hold time. Verify the pinned provider near its expiry just before and at the limit, exhaustion and a rotated proof. Use the same profile to constrain generated mail instructions and reject unrecognized wire fields."
+  },
+  {
+    "group": "B",
+    "owner": "Accounts application and domain",
+    "contract": "Decode Accounts origin, trusted source, bounded form, operation, mailbox, proof and credential before the first protected resource access. Use distinct consumer-owned identity, proof and session ports with named refined values. The shared runtime assembles read and command dependencies through exact selective settings.",
+    "alternatives": [
+      "Use the entire SDK facade",
+      "Introduce one interface per method by convention",
+      "Pass provider/factory return types into the controller",
+      "Ship separate GET and POST runtimes before atomic integration"
+    ],
+    "reuse": "Use native Web Stream reader, AbortSignal, TextDecoder, URLSearchParams, Remeda named-key operations and Zod. New issuance uses the intersection of exact Accounts syntax with pinned provider acceptance after ASCII validation and case folding. For existing identities, compare the pre-repair accepted corpus and exact pinned login and recovery entry points before widening or narrowing the existing supported path. Preserve supported legacy inputs via their exact canonical identity, with no case-alias merging or implicit reassignment. If the deployed corpus is unavailable or has unresolved outliers, keep the production cutover conditional on the K4 compatibility decision. Keep UTF-16 password bounds explicitly because the installed Zod string length counts Unicode scalars.",
+    "forbidden": "Next, SQL and provider imports in core; raw Cookie or Set-Cookie fields in the application; duplicated command contracts or type-only exports added solely to move a verifier finding. The controller must not initialize a pool, SDK or SMTP resource to decide whether origin, source, body, operation or mailbox input is invalid. The application owns the constructor and named capability inputs, while presentation only decodes raw transport using those constructors.",
+    "impossible": "No admission without required identity, no signed-out result for sign-in.",
+    "failure": "Deny before effects. Record effect uncertainty independently of retry policy.",
+    "cost": "Retain the 8192-byte compatibility cap and use a single request-local buffer. An initial two-second total input deadline leaves six seconds of the proposed command budget. Cap empty reads at 32, observe and cancel one active reader, and release the lock even when a producer never confirms cancellation."
+  },
+  {
+    "group": "C",
+    "owner": "Accounts environment boundary and runtime composition",
+    "contract": "Project explicit keys from the process at one entry. Decode tier, exact origin, credential and quota facts before handing operation owners the minimal settings. Read enrollment availability without a session query. Live reader lookup and revocation need only the core. Register and recover require delivery capability before admission counters, reservation, identity creation or proof issuance. Configuration, trusted inputs, necessary semantic port changes and session receipt wiring form one atomic integration checkpoint when the existing callers would otherwise allocate two physical cores. Resolve method and route before configuration, then expose a settings-only ingress projection whose origin is independently probed from database, authentication keys and SMTP. Check origin, trusted source, form and the operation-shaped mailbox before resolving the dependent command capability.",
+    "alternatives": [
+      "Keep a single environment and a single failed-or-ready runtime",
+      "Initialize the SMTP callback lazily in an otherwise unchanged provider",
+      "Instantiate parallel full provider runtimes for all capability combinations"
+    ],
+    "reuse": "Use the pinned Zod schemas, URL, canonical base64url and one Kysely-backed core database. The Better Auth callback runs after proof resolution, so it cannot establish a no-write rejection. Keep the delivery adapter replaceable through its existing capability.",
+    "forbidden": "Caller reading unrestricted environment, SMTP errors typed by PostgreSQL setup, full runtime settings in UI, admission or provider write before a missing issuance capability, and a second database pool for reads.",
+    "impossible": "An invalid delivery configuration can reject preparation of new mail but cannot turn an already authenticated reader into an anonymous reader. Confirm/reset may consume a previously issued valid proof without requesting a new delivery. Closed enrollment takes precedence for both register and confirm, including a known proof issued before closure. Recovery remains outside enrollment closure. A cold invalid origin, media type, malformed body or invalid mailbox reaches no dependency factory or durable work.",
+    "failure": "Expose typed closed, unavailable and ready decisions. Await reverse-order release on construction failure. Retain the single owned pool while any applicable capability is in use, and never cache a failed initialization as success. Production-host drain is a separate verified gate. Register resource disposal at the moment of allocation so a failed disposal cannot permit duplicate acquisition. The same owner guards queued acquisitions after shutdown starts.",
+    "cost": "One core pool per running lifecycle. Check exact config projections, one initialization under concurrent use, zero query on access availability, one session lookup on account access, independent teardown and actual DB/SMTP unaffected state when issuance is refused. Independently exercise cold native 403, 415 and invalid field cases with complete configuration and with only the database URL missing, proving stable classifications, zero pool or SMTP constructions, and zero SDK reads. Exercise closed enrollment and replay of a previously issued valid proof on both settings and HTTP paths."
+  },
+  {
+    "group": "D",
+    "owner": "Persistence and maintenance",
+    "contract": "Separate request and maintenance transactions. Use stable cutoffs, seek pages and compare ownership at release.",
+    "alternatives": [
+      "Raise LIMIT",
+      "Run global cleanup during admission"
+    ],
+    "reuse": "Use PostgreSQL indexes, query plans and typed Kysely statements before introducing a queue.",
+    "forbidden": "Global maintenance on request path, raw database results in core",
+    "impossible": "A stale worker cannot release a newer reservation.",
+    "failure": "Persist progress and reconcile uncertain completion by operation identity.",
+    "cost": "Bound scans, attempts and time independently. Require measured deployment latency and capacity."
+  },
+  {
+    "group": "E",
+    "owner": "Accounts frontend feature and route composition",
+    "contract": "Map typed screen states to accessible actions. Keep Next pages as composition points and colocate copy with its feature.",
+    "alternatives": [
+      "Branch inside JSX",
+      "Repeat routes per component"
+    ],
+    "reuse": "Reuse the shared route registry and native forms with an explicit failure destination.",
+    "forbidden": "Provider errors and storage objects in views, cross-feature deep imports",
+    "impossible": "Invalid recovery never requests a missing code. Closed actions are not offered.",
+    "failure": "Follow redirects, preserve safe input only and offer retry without replaying an uncertain write.",
+    "cost": "Bound server reads per render and avoid repeated identity lookups."
+  },
+  {
+    "group": "F",
+    "owner": "Repository quality tooling",
+    "contract": "Combine routed design, AST checks, negative compilation, real behavioral evidence and independent review. For F6, the runner owns separate disposable state for DB, HTTP and Chromium suites and publishes fixture addresses only after readiness.",
+    "alternatives": [
+      "Increase prose instructions",
+      "Set global complexity thresholds only",
+      "Serialize invocations using shared fixed ports",
+      "Probe a free port before starting a child"
+    ],
+    "reuse": "Use the installed compiler, Oxlint and Node test events. Review heuristics separately. Use the installed production Next server and existing PostgreSQL and Chromium assertions. Use the existing test-only SMTP dialogue where the lockfile offers no server.",
+    "forbidden": "Production imports from test infrastructure, self approval",
+    "impossible": "A missing or invalid witness cannot count as a killed mutation. One run cannot consume another run\u2019s mail, account, port or admission quota.",
+    "failure": "Block incomplete proof. Preserve first failure and require fresh review after changes. Publish a loopback address only after the actual listener binds and the safe GET succeeds. Early exit or invalid fixture settings end the suite and release acquired resources.",
+    "cost": "Use bounded isolated processes with disposable copies and close all test resources. Bound startup, mail lookup, suites and shutdown independently. Compare two runs of the same build and check failure cleanup. Keep the ordinary browser journey under real unreset limits."
+  }
+]

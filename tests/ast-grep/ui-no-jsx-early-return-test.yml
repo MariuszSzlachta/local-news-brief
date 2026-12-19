@@ -1,0 +1,10 @@
+id: ui-no-jsx-early-return
+valid:
+  - 'const Form = ({ pending }) => <form><Button busy={pending} /></form>;'
+  - 'const Form = ({ pending }) => <form>{pending && <Spinner />}</form>;'
+  - 'const Card = ({ featured }) => { if (featured) { return (<FeaturedCard />); } return <StandardCard />; };'
+  - 'const Card = ({ featured }) => { if (featured) { return (makeCard()); } return <StandardCard />; };'
+invalid:
+  - 'const Form = ({ pending }) => { if (pending) return <Loading />; return <form />; };'
+  - 'const Form = ({ error }) => { if (error) { return (<ErrorPage />); } return <form />; };'
+  - 'const Card = ({ pending }) => { if (pending) { return <UI.CardSkeleton></UI.CardSkeleton>; } return <article />; };'

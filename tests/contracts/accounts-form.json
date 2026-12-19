@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "cases": {
+    "valid": {
+      "input": { "operation": "register", "body": "email=Reader%40example.test" },
+      "expected": { "ok": true, "value": { "operation": "register", "email": "reader@example.test" } }
+    },
+    "malformed": {
+      "input": { "operation": "register", "body": null },
+      "expected": { "ok": false, "error": { "code": "malformed" } }
+    },
+    "invalidShape": {
+      "input": { "operation": "sign-out", "body": "userId=unexpected" },
+      "expected": { "ok": false, "error": { "code": "invalid_shape" } }
+    },
+    "boundary": {
+      "input": { "operation": "confirm", "body": "email=%20Reader%40example.test%20&code=01234567&password=%20exactly-15-cha" },
+      "expected": { "ok": true, "value": { "operation": "confirm", "email": "reader@example.test", "code": "01234567", "password": " exactly-15-cha" } }
+    }
+  }
+}

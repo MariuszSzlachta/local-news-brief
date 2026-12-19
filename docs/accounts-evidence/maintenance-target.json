@@ -1,0 +1,9 @@
+[
+  {
+    "id": "D11",
+    "level": "database",
+    "assertion": "Point maintenance at a different disposable database with the right role. Reject before any writes.",
+    "observation": "Before the guard, an invocation with the intended runtime URL and another disposable database as maintenance target exited zero and removed its expired witness. D11 now uses two installed databases, the same maintenance role and exact grants: different UUID, absent expected UUID, incompatible schema and extra INSERT privilege all return exit 1 with unchanged pending rows, proofs, reservation count and cursor version in both. The intended target using PGPORT deletes one pending account and one expired proof and leaves the other database untouched. Removing only the installation-id predicate fails the named wrong-target assertion.",
+    "result": "passed"
+  }
+]

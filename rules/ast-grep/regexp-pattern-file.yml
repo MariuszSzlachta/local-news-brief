@@ -1,0 +1,22 @@
+id: regexp-pattern-file
+language: TypeScript
+files:
+  - src/**/*.ts
+ignores:
+  - src/**/*.pattern.ts
+  - src/**/*.test.ts
+severity: error
+message: Define regular expression literals in a .pattern.ts module and import them where needed.
+rule:
+  kind: regex
+---
+id: regexp-pattern-file-tsx
+language: Tsx
+files:
+  - src/**/*.tsx
+ignores:
+  - src/**/*.test.tsx
+severity: error
+message: Define regular expression literals in a .pattern.ts module and import them where needed.
+rule:
+  kind: regex

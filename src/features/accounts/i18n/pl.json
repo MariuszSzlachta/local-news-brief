@@ -1,0 +1,96 @@
+{
+  "feedback": {
+    "limitedTitle": "Zbyt wiele prób",
+    "limitedBody": "Odczekaj chwilę przed kolejną próbą.",
+    "unavailableTitle": "Usługa jest chwilowo niedostępna",
+    "unavailableBody": "Nie możemy potwierdzić wyniku operacji. Sprawdź stan konta przed kolejną próbą.",
+    "accessLink": "Wróć do logowania",
+    "accountLink": "Wróć do konta"
+  },
+  "form": {
+    "fields": {
+      "email": "Adres e-mail",
+      "code": "Kod z e-maila",
+      "password": "Hasło",
+      "newPassword": "Nowe hasło",
+      "codeInstruction": "Wpisz {digits, plural, one {# cyfrę} few {# cyfry} other {# cyfr}}.",
+      "passwordInstruction": "Hasło musi mieć od {min, number} do {max, number} znaków."
+    },
+    "modes": {
+      "register": {
+        "submitLabel": "Utwórz konto"
+      },
+      "confirm": {
+        "submitLabel": "Potwierdź adres e-mail"
+      },
+      "sign-in": {
+        "submitLabel": "Zaloguj się"
+      },
+      "recover": {
+        "submitLabel": "Wyślij kod"
+      },
+      "reset": {
+        "submitLabel": "Zmień hasło"
+      }
+    }
+  },
+  "header": {
+    "brandLinkLabel": "Local News Brief",
+    "modes": {
+      "register": {
+        "title": "Utwórz konto",
+        "description": "Podaj adres e-mail, aby poprosić o kod potwierdzający."
+      },
+      "confirm": {
+        "title": "Potwierdź adres e-mail",
+        "description": "Wpisz kod z wiadomości i ustaw hasło do swojego konta."
+      },
+      "sign-in": {
+        "title": "Zaloguj się",
+        "description": "Zaloguj się, aby przejść do swojego konta."
+      },
+      "recover": {
+        "title": "Odzyskaj hasło",
+        "description": "Podaj adres e-mail, aby otrzymać kod do zmiany hasła."
+      },
+      "reset": {
+        "title": "Ustaw nowe hasło",
+        "description": "Wpisz kod z e-maila i wybierz nowe hasło."
+      }
+    }
+  },
+  "navigation": {
+    "ariaLabel": "Nawigacja po koncie",
+    "signIn": "Zaloguj się",
+    "register": "Załóż konto",
+    "recover": "Odzyskaj hasło",
+    "home": "Strona główna"
+  },
+  "status": {
+    "sent": "Jeśli adres wymaga potwierdzenia, możesz otrzymać wiadomość z kodem. Sprawdź skrzynkę.",
+    "recoverySent": "Jeśli konto z tym adresem istnieje i jest aktywne, wyślemy na niego wiadomość z kodem zmiany hasła.",
+    "confirmed": "Adres potwierdzony. Możesz się zalogować.",
+    "passwordReset": "Hasło zostało zmienione. Zaloguj się nowym hasłem.",
+    "invalid": {
+      "register": "Nie udało się utworzyć konta. Sprawdź adres e-mail i spróbuj ponownie.",
+      "confirm": "Nie udało się potwierdzić danych. Sprawdź kod i hasło, a następnie spróbuj ponownie.",
+      "sign-in": "Nie udało się zalogować. Sprawdź adres e-mail i hasło.",
+      "recover": "Nie udało się wysłać prośby. Sprawdź adres e-mail i spróbuj ponownie.",
+      "reset": "Nie udało się zmienić hasła. Sprawdź adres, kod i nowe hasło, a następnie spróbuj ponownie."
+    },
+    "closed": "Rejestracja jest obecnie zamknięta.",
+    "unavailable": "Nie możemy teraz wykonać tej operacji. Spróbuj ponownie."
+  },
+  "session": {
+    "title": "Konto",
+    "activeStatus": "Konto aktywne",
+    "unavailableStatus": "Nie możemy teraz sprawdzić sesji. Spróbuj ponownie.",
+    "retryLabel": "Spróbuj ponownie",
+    "signOutLabel": "Wyloguj się"
+  },
+  "loading": {
+    "access": "Dostęp do konta",
+    "preparing": "Przygotowujemy formularz…",
+    "checking": "Sprawdzamy dostęp do konta…"
+  }
+}

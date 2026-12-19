@@ -1,0 +1,485 @@
+[
+  {
+    "id": "A1",
+    "priority": "P0",
+    "level": "provider",
+    "assertion": "Compare pinned SDK, legacy addresses and 64/63/254 limits. Invalid enrollment creates no marker, account or mail.",
+    "evidence": {
+      "session": "accounts-p10-safe-local-proof",
+      "file": "docs/accounts-evidence/p10-local-functional.json",
+      "observation": "P09's isolated pinned-provider replay accepted a 64-character local part, 63-character DNS label and 254-character total together, persisted one account, captured one proof and left no additional reservation. Overflow cases left the durable and mail snapshots equal. The current PostgreSQL suite preserved legacy reader identities through sign-in and recovery, and HTTP rejected unsupported input before effects."
+    }
+  },
+  {
+    "id": "A2",
+    "priority": "P1",
+    "level": "unit",
+    "assertion": "Reject non-ASCII before folding case. Distinguish Kelvin sign from ASCII K and check legacy lookup.",
+    "evidence": {
+      "session": "accounts-p10-safe-local-proof",
+      "file": "docs/accounts-evidence/p10-local-functional.json",
+      "observation": "The mailbox rule and A2 regression normalize ASCII K and k equally and reject the Kelvin sign before folding. HTTP observed unchanged durable and delivery state on unsupported input. The real provider fixture returned the original identity for prior tagged and length-boundary addresses."
+    }
+  },
+  {
+    "id": "A3",
+    "priority": "P0",
+    "level": "provider",
+    "assertion": "For each operation exercise invalid, denial, limit, 500, timeout and lost acknowledgement. Observe durable state and replay.",
+    "evidence": null
+  },
+  {
+    "id": "A4",
+    "priority": "P0",
+    "level": "http",
+    "assertion": "Round-trip issuance and clearing, duplicate attributes and empty token. No confirmed login before serialization succeeds.",
+    "evidence": {
+      "session": "accounts-p10-safe-local-proof",
+      "file": "docs/accounts-evidence/p10-local-functional.json",
+      "observation": "Real HTTP issued a nonempty host-only session cookie and sign-out cleared that session. A same-origin revisit using the revoked session became anonymous while the other reader's session remained in PostgreSQL. The decoder rejected a duplicate attribute and an empty token. The A4 regression observed an uncertain outcome in the use case, and the real provider fixture observed unavailable without a published cookie or redirect for an unrepresentable result."
+    }
+  },
+  {
+    "id": "A5",
+    "priority": "P1",
+    "level": "http",
+    "assertion": "Local and deployed settings agree on name, secure flag, expiry, clearing and session lookup.",
+    "evidence": null
+  },
+  {
+    "id": "A6",
+    "priority": "P1",
+    "level": "provider",
+    "assertion": "Malformed successful sign-in cannot become bad credentials. Observe uncertain effect and neutral message.",
+    "evidence": null
+  },
+  {
+    "id": "A7",
+    "priority": "P1",
+    "level": "database",
+    "assertion": "Interrupt between verification and password persistence. Recover without duplicate proof consumption or unusable account.",
+    "evidence": {
+      "session": "accounts-p10-safe-local-proof",
+      "file": "docs/accounts-evidence/p10-local-functional.json",
+      "observation": "The pinned-provider fixture interrupted activation after the credential write and before setting verification. It observed one consumed proof and one retained reservation, blocked competing work, then reconciled the exact owner. A fresh registration proof completed activation and a subsequent sign-in succeeded."
+    }
+  },
+  {
+    "id": "A8",
+    "priority": "P1",
+    "level": "browser",
+    "assertion": "Compare unknown, pending and verified recipients. Keep neutral copy without asserting actual delivery.",
+    "evidence": {
+      "session": "accounts-p10-safe-local-proof",
+      "file": "docs/accounts-evidence/p10-local-functional.json",
+      "observation": "HTTP used genuinely missing, pending and verified synthetic accounts and observed the same redirect with no cookies, while mail incremented for missing and pending only. Chromium rendered conditional Polish copy for initial enrollment, a pending repeat and a verified repeat. The verified repeat delivered no new message. The English regression checked the exact conditional wording."
+    }
+  },
+  {
+    "id": "A9",
+    "priority": "P1",
+    "level": "load",
+    "assertion": "Delay or fail SMTP through expiry. Measure occupancy, retry policy and useful code lifetime without duplicate mail.",
+    "evidence": null
+  },
+  {
+    "id": "B1",
+    "priority": "P1",
+    "level": "architecture",
+    "assertion": "Replace the identity provider in core tests without headers, SQL, cookie attributes or SDK result types.",
+    "evidence": {
+      "session": "accounts-register-evidence",
+      "file": "docs/accounts-evidence/existing-coverage.json",
+      "observation": "Enrollment, recovery and password-session unit cases run with independent in-memory reservation and identity callbacks. The session core accepts an opaque receipt and a separately bound revocation with no transport headers, cookie attributes, SQL client or SDK response. Witnesses are enrollment.use-case.test.ts, password-recovery.use-case.test.ts and password-session.use-case.test.ts, with the current dependency-boundary check."
+    }
+  },
+  {
+    "id": "B2",
+    "priority": "P1",
+    "level": "types",
+    "assertion": "Reject mailbox-free sign-in admission at compile time. Exercise legitimate mailbox-free maintenance independently.",
+    "evidence": {
+      "session": "accounts-register-evidence",
+      "file": "docs/accounts-evidence/existing-coverage.json",
+      "observation": "The admission-mailbox probe accepts typed sign-in with a mailbox and rejects the same sign-in without one. The database maintenance case runs its own retention CLI and role, asserts aggregate deletion counts and preserves ineligible rows independently of sign-in admission. Witnesses are accounts-type-probes.json and tests/accounts/accounts-db.test.mts:784."
+    }
+  },
+  {
+    "id": "B3",
+    "priority": "P1",
+    "level": "http",
+    "assertion": "Prove explicit sign-out admission, including denial before provider call and legitimate session clearing.",
+    "evidence": {
+      "session": "accounts-register-evidence",
+      "file": "docs/accounts-evidence/existing-coverage.json",
+      "observation": "Controller regression returns 429 or 503 before binding revocation or calling sign-out, with no Set-Cookie. Real HTTP exhausts source and deployment windows separately while preserving the original session, then clears the cookie on admitted sign-out and removes its persisted session. Witnesses are accounts-regression.test.mts:97 and tests/accounts/accounts-http.test.mts:751."
+    }
+  },
+  {
+    "id": "B4",
+    "priority": "P1",
+    "level": "architecture",
+    "assertion": "Compile each use case against the smallest consumer-owned capability and replace its adapter independently.",
+    "evidence": {
+      "session": "accounts-register-evidence",
+      "file": "docs/accounts-evidence/existing-coverage.json",
+      "observation": "Enrollment combines only lookup, pending-account and confirmation capabilities. Recovery combines lookup with recovery proof. Password sign-in combines lookup with open-session while revocation is separately bound. Each typed core fixture substitutes its capabilities independently and is compiled by the repository check. Witnesses are the three application use-case modules and their colocated tests."
+    }
+  },
+  {
+    "id": "B5",
+    "priority": "P1",
+    "level": "types",
+    "assertion": "Require purpose-specific proof payload and operation-specific session outcomes. Compile each illegal pairing separately.",
+    "evidence": null
+  },
+  {
+    "id": "B6",
+    "priority": "P1",
+    "level": "types",
+    "assertion": "Reject raw email, code and password after decoding. Test swapped refined values and preserve validation through storage.",
+    "evidence": null
+  },
+  {
+    "id": "B7",
+    "priority": "P1",
+    "level": "architecture",
+    "assertion": "Change one adapter signature. Only its implementation changes, clients compile against a single owned contract.",
+    "evidence": null
+  },
+  {
+    "id": "B8",
+    "progress": "implemented",
+    "priority": "P1",
+    "level": "architecture",
+    "assertion": "Change transport, admission and workflow separately. No unrelated controller change and one response owner.",
+    "evidence": null
+  },
+  {
+    "id": "B9",
+    "priority": "P1",
+    "level": "unit",
+    "assertion": "Exercise legal transitions for missing, pending and verified readers including competing completion attempts.",
+    "evidence": {
+      "session": "accounts-p10-safe-local-proof",
+      "file": "docs/accounts-evidence/p10-local-functional.json",
+      "observation": "Enrollment unit cases covered missing, pending and verified readers and the legal confirmation branches. HTTP reissued the proof for the same pending account, and the PostgreSQL contention case observed a busy competing confirmation without a second credential operation."
+    }
+  },
+  {
+    "id": "C1",
+    "priority": "P1",
+    "level": "architecture",
+    "assertion": "Change SMTP grammar without editing session, enrollment or database policy. Decode once per lifecycle.",
+    "evidence": null
+  },
+  {
+    "id": "C2",
+    "priority": "P1",
+    "level": "types",
+    "assertion": "Compile delivery configuration without importing database configuration or pool types.",
+    "evidence": null
+  },
+  {
+    "id": "C3",
+    "priority": "P1",
+    "level": "unit",
+    "assertion": "Reject hexadecimal port, empty credentials and invalid URL components. Test min/max and configuration diagnostics.",
+    "evidence": null
+  },
+  {
+    "id": "C4",
+    "priority": "P1",
+    "level": "unit",
+    "assertion": "Tabulate operator intent against deployment eligibility. Make closed and unavailable independently observable.",
+    "evidence": {
+      "session": "accounts-register-evidence",
+      "file": "docs/accounts-evidence/existing-coverage.json",
+      "observation": "Settings tests distinguish requested and eligible as open, requested with unavailable delivery or malformed quota as unavailable, and explicit closure or deployment ineligibility as closed. Closure takes precedence even with missing delivery or malformed ingress configuration. src/backend/accounts/infrastructure/reader-settings/reader-settings.config.test.ts:36 and :58."
+    }
+  },
+  {
+    "id": "C5",
+    "priority": "P1",
+    "level": "unit",
+    "assertion": "Assert exact own keys crossing boundaries at runtime. Reject excess secrets in nested settings and diagnostics.",
+    "evidence": null
+  },
+  {
+    "id": "C6",
+    "priority": "P1",
+    "level": "http",
+    "assertion": "Read a live account with delivery unavailable. Only dependent operations may fail.",
+    "evidence": {
+      "session": "accounts-p10-safe-local-proof",
+      "file": "docs/accounts-evidence/p10-local-functional.json",
+      "observation": "With mail absent or quota invalid, two consecutive authenticated Account requests each made one fresh session SELECT with no transport and no extra launch in the bounded post-response observation. Sign-out, existing confirmation and reset worked. Dependent issuance returned unavailable with equal durable and mail snapshots."
+    }
+  },
+  {
+    "id": "C7",
+    "priority": "P1",
+    "level": "database",
+    "assertion": "On partial startup failure, shutdown and second close, each pool and transport is released once.",
+    "evidence": {
+      "session": "accounts-register-evidence",
+      "file": "docs/accounts-evidence/existing-coverage.json",
+      "observation": "PostgreSQL observes the partially acquired connection disappear before retry and the active pool drain after terminal close. Thirty-two concurrent requests share each acquired resource, a second close returns the same promise and the SMTP close count is exactly one. tests/accounts/accounts-db.test.mts:417 and :443."
+    }
+  },
+  {
+    "id": "C8",
+    "priority": "P1",
+    "level": "architecture",
+    "assertion": "Each policy value has one owner, unit, source, legal range, consequence and adjacent boundary tests.",
+    "evidence": null
+  },
+  {
+    "id": "D1",
+    "priority": "P0",
+    "level": "database",
+    "assertion": "With 250 busy owners and a free row beyond the page, observe progress within two passes and preserve all owners.",
+    "evidence": {
+      "session": "accounts-register-evidence",
+      "file": "docs/accounts-evidence/existing-coverage.json",
+      "observation": "The first retention worker deletes zero with 250 busy accounts. A new worker resumes and deletes the free account at record 251. It leaves all 250 protected accounts and every original reservation owner unchanged, then revisits the first account after its release. ai/skills/shared/contracts/accounts-postgres.test.mts:27."
+    }
+  },
+  {
+    "id": "D2",
+    "priority": "P0",
+    "level": "database",
+    "assertion": "EXPLAIN ANALYZE BUFFERS the real statements on 50000 live rows and sparse expiry. Bound filter work and page visits.",
+    "evidence": {
+      "session": "accounts-release-p0-proof",
+      "file": "docs/accounts-evidence/p0-mailbox-and-retention.json",
+      "observation": "EXPLAIN ANALYZE BUFFERS ran the actual captured Kysely DELETE statements with their parameters, under rollback, against 50,000 live rows each and zero or seven expired rows. Session, verification and admission expiry used index conditions and visited 3/3/2 shared blocks without expiry, then 15/15/13 with sparse expiry (zero filter removals). Pending ceiling and range used indexed conditions, with 3 empty ceiling, 7 sparse ceiling and 5 sparse range visits. The actual prune deleted only seven expired rows per family and preserved all 50,000 live rows. Logs and executable witnesses are in the accounts-release-p0-verification session."
+    }
+  },
+  {
+    "id": "D3",
+    "priority": "P0",
+    "level": "database",
+    "assertion": "Admit with a large expired backlog. Leave unrelated rows untouched, then drain in bounded maintenance batches.",
+    "evidence": {
+      "session": "accounts-register-evidence",
+      "file": "docs/accounts-evidence/existing-coverage.json",
+      "observation": "With 751 expired and one live bucket, admission succeeds and issues the same SQL as the empty-backlog control, leaving all 752 unrelated rows. Maintenance deletes 250, 250, 250 and 1 while exactly one live bucket survives. ai/skills/shared/contracts/accounts-postgres.test.mts:77."
+    }
+  },
+  {
+    "id": "D4",
+    "priority": "P1",
+    "level": "load",
+    "assertion": "Measure competing sources, hot keys and window rollover on multiple instances. Report throughput, rejection, p95/p99 and lock waits.",
+    "evidence": null
+  },
+  {
+    "id": "D5",
+    "priority": "P1",
+    "level": "load",
+    "assertion": "Measure SQL rounds, queue, hash and provider durations on concurrent login. Confirm the approved latency budget.",
+    "evidence": null
+  },
+  {
+    "id": "D6",
+    "progress": "implemented",
+    "priority": "P1",
+    "level": "database",
+    "assertion": "Exceed two windows with different end times. Retry only after the longest remaining wait.",
+    "evidence": null
+  },
+  {
+    "id": "D7",
+    "priority": "P1",
+    "level": "database",
+    "assertion": "Fail one retention family after a commit. Independent families progress, partial failure remains observable.",
+    "evidence": null
+  },
+  {
+    "id": "D8",
+    "priority": "P1",
+    "level": "database",
+    "assertion": "Simulate lost commit reply and reconcile by owner. Stale resolution cannot clear another operation.",
+    "evidence": null
+  },
+  {
+    "id": "D9",
+    "priority": "P1",
+    "level": "database",
+    "assertion": "Rotate keys during an in-flight operation. Old and new clients cannot both acquire the mailbox.",
+    "evidence": null
+  },
+  {
+    "id": "D10",
+    "priority": "P1",
+    "level": "database",
+    "assertion": "Inject begin, rollback, definite abort and ambiguous commit faults. Assert typed outcomes and sanitized causes.",
+    "evidence": null
+  },
+  {
+    "id": "D11",
+    "progress": "implemented",
+    "priority": "P1",
+    "level": "database",
+    "assertion": "Point maintenance at a different disposable database with the right role. Reject before any writes.",
+    "evidence": null
+  },
+  {
+    "id": "D12",
+    "priority": "P1",
+    "level": "load",
+    "assertion": "Compare one chunk and 8192 single bytes, then exceed the limit. Bound allocations and cancellation work.",
+    "evidence": null
+  },
+  {
+    "id": "D13",
+    "priority": "P1",
+    "level": "load",
+    "assertion": "Saturate pools on multiple instances. Record total connections, bounded waiting, timeout, rejection and recovery.",
+    "evidence": null
+  },
+  {
+    "id": "E1",
+    "priority": "P1",
+    "level": "browser",
+    "assertion": "Follow the invalid recovery redirect into an email-only retry and submit the corrected value.",
+    "evidence": {
+      "session": "accounts-register-evidence",
+      "file": "docs/accounts-evidence/existing-coverage.json",
+      "observation": "Chromium follows the native invalid recovery response to the recover invalid URL, observes an alert and an email-only form posting to the original recovery route, and sends a corrected email before asserting HTTP 303 and the neutral reset destination. tests/accounts/accounts-browser.test.mts:392."
+    }
+  },
+  {
+    "id": "E2",
+    "priority": "P1",
+    "level": "browser",
+    "assertion": "Closed registration and confirmation expose no unusable submit action, including direct links.",
+    "evidence": {
+      "session": "accounts-register-evidence",
+      "file": "docs/accounts-evidence/existing-coverage.json",
+      "observation": "Chromium sees closed registration without an email form, and direct links to closed confirmation both with and without a sent status show no form or send claim and offer login. The open preview remains usable and a valid direct confirmation POST on the closed origin leaves the proof unchanged. tests/accounts/accounts-browser.test.mts:175 and :270."
+    }
+  },
+  {
+    "id": "E3",
+    "priority": "P1",
+    "level": "browser",
+    "assertion": "Missing runtime makes each affected screen unavailable with accurate recovery choices.",
+    "evidence": null
+  },
+  {
+    "id": "E4",
+    "priority": "P1",
+    "level": "browser",
+    "assertion": "Submit a native form through 429 and 503. Observe accessible explanation and safe retry without secrets.",
+    "evidence": {
+      "session": "accounts-p10-safe-local-proof",
+      "file": "docs/accounts-evidence/p10-local-functional.json",
+      "observation": "Chromium submitted native forms with JavaScript enabled and disabled. It observed 429 and 503, Retry-After only on 429, localized headings, no submitted mailbox or active form, and a keyboard-accessible GET link back to sign-in. The delegated HTTP E4 witness also observed that the error document did not contain the submitted password."
+    }
+  },
+  {
+    "id": "E5",
+    "progress": "implemented",
+    "priority": "P1",
+    "level": "types",
+    "assertion": "Compile forbidden mode/status pairs and parse duplicates, unknown parameters and valid deep links.",
+    "evidence": null
+  },
+  {
+    "id": "E6",
+    "priority": "P2",
+    "level": "types",
+    "assertion": "Reject password with email constraints, mismatched name and wrong autocomplete. Observe real controls.",
+    "evidence": null
+  },
+  {
+    "id": "E7",
+    "progress": "implemented",
+    "priority": "P2",
+    "level": "browser",
+    "assertion": "Change surrounding DOM without altering session behavior, keyboard order or independent component layout.",
+    "evidence": null
+  },
+  {
+    "id": "E8",
+    "priority": "P2",
+    "level": "architecture",
+    "assertion": "Add a mode in one catalog. Compile all destinations, copy, navigation and response mappings exhaustively.",
+    "evidence": null
+  },
+  {
+    "id": "F1",
+    "priority": "P1",
+    "level": "tooling",
+    "assertion": "Exercise a distributed responsibility violation with low per-function complexity and a cohesive counterexample.",
+    "evidence": {
+      "session": "accounts-register-evidence",
+      "file": "docs/accounts-evidence/existing-coverage.json",
+      "observation": "A real linter fixture with three individually small functions mixes admission, persistence acknowledgement and a Set-Cookie effect and fails semantic-ports. A cohesive sign-in using its ports passes at the same path. ai/skills/shared/boundary.oxlint.test.ts:96."
+    }
+  },
+  {
+    "id": "F2",
+    "priority": "P1",
+    "level": "tooling",
+    "assertion": "Allow private constants, associated types and local builders. Reject namespace classes and captured mutations.",
+    "evidence": {
+      "session": "accounts-register-evidence",
+      "file": "docs/accounts-evidence/existing-coverage.json",
+      "observation": "Rule fixtures accept private module constants, a named associated type paired with a runtime export, and a private local array builder. They reject static namespace classes and captured mutations. Witnesses are setup-rule-verification.test.ts:46, strict-code.oxlint.test.ts:270 and :379, and boundary.oxlint.test.ts:13."
+    }
+  },
+  {
+    "id": "F3",
+    "priority": "P1",
+    "level": "tooling",
+    "assertion": "Drop a required skill, decision or review proof. The corresponding implementation session must fail.",
+    "evidence": {
+      "session": "accounts-register-evidence",
+      "file": "docs/accounts-evidence/existing-coverage.json",
+      "observation": "Session witnesses show an omitted required skill blocks closure, invalid or stale scoped decision anchors block review registration, and absent or stale independent approval blocks the implementation loop. Witnesses are session-journal.test.ts:71, contract-evidence.test.ts:9 and implementation-session.test.ts:248."
+    }
+  },
+  {
+    "id": "F4",
+    "priority": "P1",
+    "level": "tooling",
+    "assertion": "Run separate cases per category. Omitted, duplicated, skipped, pending and failing cases cannot satisfy inventory.",
+    "evidence": {
+      "session": "accounts-register-evidence",
+      "file": "docs/accounts-evidence/existing-coverage.json",
+      "observation": "The real unit inventory exits nonzero after skipping, marking pending, renaming, duplicating, failing, emptying or removing a required case; a title in the wrong file cannot substitute it. The unmodified suite passes its separate positive, boundary and rejection cases. ai/skills/shared/accounts-units.test.ts:8."
+    }
+  },
+  {
+    "id": "F5",
+    "priority": "P1",
+    "level": "tooling",
+    "assertion": "Kill each required non-equivalent mutation and show that survival or unrelated failure blocks acceptance.",
+    "evidence": {
+      "session": "accounts-register-evidence",
+      "file": "docs/accounts-evidence/existing-coverage.json",
+      "observation": "The mutation runner reports kills at named assertions for byte-limit, pending-reader, lost-reply, limited and recover-fields after a green baseline. An equivalent-to-baseline surviving edit, missing edit site and unrelated failed assertion are rejected by ai/skills/shared/quality-gates.test.ts:61."
+    }
+  },
+  {
+    "id": "F6",
+    "priority": "P1",
+    "level": "tooling",
+    "assertion": "From a clean checkout run build, database, HTTP and browser cases with disposable fixtures and fail on missing dependencies.",
+    "evidence": null
+  },
+  {
+    "id": "F7",
+    "priority": "P2",
+    "level": "architecture",
+    "assertion": "Remove identity wrappers. Keep a layer only where a specific invariant, translation or replaceable dependency is tested.",
+    "evidence": {
+      "session": "accounts-register-evidence",
+      "file": "docs/accounts-evidence/existing-coverage.json",
+      "observation": "The exact architecture review verified zero boundary diagnostics after removing static and identity wrappers. It independently killed a swapped sign-out literal, and a real pg.Pool with an injected rejected end proved the direct factory shares the failed close promise and calls pool.end once. Witnesses are accounts-routes.config.test.ts:18, accounts-db.test.mts:362 and session accounts-architecture-18."
+    }
+  }
+]

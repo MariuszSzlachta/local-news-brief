@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "cases": {
+    "valid": { "input": "e531f1ba-cf71-4325-aaf2-475a4522b187", "expected": { "ok": true, "value": "e531f1ba-cf71-4325-aaf2-475a4522b187" } },
+    "malformed": { "input": "reader@example.test", "expected": { "ok": false, "error": { "code": "malformed" } } },
+    "invalidShape": { "input": null, "expected": { "ok": false, "error": { "code": "invalid_shape" } } },
+    "boundary": { "input": "01234567-89AB-CDEF-0123-456789ABCDEF", "expected": { "ok": true, "value": "01234567-89AB-CDEF-0123-456789ABCDEF" } }
+  }
+}

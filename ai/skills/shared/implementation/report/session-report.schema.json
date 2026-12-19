@@ -1,0 +1,750 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Session journal report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "sessionId",
+    "task",
+    "kind",
+    "status",
+    "startedAt",
+    "endedAt",
+    "elapsedMs",
+    "scope",
+    "summary",
+    "agents",
+    "reviews",
+    "findings",
+    "blockers"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "sessionId": {
+      "$ref": "#/$defs/id"
+    },
+    "task": {
+      "$ref": "#/$defs/nonemptyText"
+    },
+    "kind": {
+      "enum": [
+        "notes",
+        "implementation"
+      ]
+    },
+    "status": {
+      "enum": [
+        "open",
+        "blocked",
+        "complete"
+      ]
+    },
+    "startedAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "endedAt": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "elapsedMs": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "paths",
+        "currentRevision"
+      ],
+      "properties": {
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:/|[A-Za-z]:[\\\\/]|\\\\\\\\)"
+          }
+        },
+        "currentRevision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agents",
+        "subagents",
+        "reviewRounds",
+        "findings",
+        "skillUses",
+        "skillOmissions",
+        "violations",
+        "recoveredViolations",
+        "checks",
+        "failedChecks"
+      ],
+      "properties": {
+        "agents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "subagents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reviewRounds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "findings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skillUses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skillOmissions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "violations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recoveredViolations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "checks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failedChecks": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/agent"
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/review"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonemptyText"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "nonemptyText": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "violationId": {
+      "type": "string",
+      "pattern": "^(?:skill:)?[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "platformSessionId",
+        "boundAt"
+      ],
+      "properties": {
+        "platform": {
+          "$ref": "#/$defs/id"
+        },
+        "platformSessionId": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "boundAt": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
+    },
+    "plannedSkill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skillId",
+        "verifier",
+        "inputs"
+      ],
+      "properties": {
+        "skillId": {
+          "$ref": "#/$defs/id"
+        },
+        "verifier": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonemptyText"
+          }
+        }
+      }
+    },
+    "usedSkill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skillId",
+        "evidence",
+        "recordedAt"
+      ],
+      "properties": {
+        "skillId": {
+          "$ref": "#/$defs/id"
+        },
+        "evidence": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "recordedAt": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
+    },
+    "omittedSkill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skillId",
+        "reasonAndImpact",
+        "recordedAt",
+        "violationId"
+      ],
+      "properties": {
+        "skillId": {
+          "$ref": "#/$defs/id"
+        },
+        "reasonAndImpact": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "recordedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "violationId": {
+          "$ref": "#/$defs/violationId"
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decisionId",
+        "chosenApproach",
+        "rejectedAlternatives",
+        "rationale",
+        "recordedAt"
+      ],
+      "properties": {
+        "decisionId": {
+          "$ref": "#/$defs/id"
+        },
+        "chosenApproach": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "rejectedAlternatives": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "recordedAt": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
+    },
+    "noDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason",
+        "recordedAt"
+      ],
+      "properties": {
+        "reason": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "recordedAt": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
+    },
+    "recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence",
+        "recordedAt"
+      ],
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "recordedAt": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
+    },
+    "violation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "violationId",
+        "description",
+        "recordedAt",
+        "recovery"
+      ],
+      "properties": {
+        "violationId": {
+          "$ref": "#/$defs/violationId"
+        },
+        "description": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "recordedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "recovery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/recovery"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checkId",
+        "command",
+        "skillId",
+        "revision",
+        "exitCode",
+        "evidence",
+        "recordedAt"
+      ],
+      "properties": {
+        "checkId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "command": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "skillId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "exitCode": {
+          "type": "integer"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "recordedAt": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
+    },
+    "retrospective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "endedAt",
+        "whatWorked",
+        "problemsOrOmissions",
+        "nextImprovement",
+        "resumedAt",
+        "resumeReason"
+      ],
+      "properties": {
+        "endedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "whatWorked": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "problemsOrOmissions": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "nextImprovement": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "resumedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resumeReason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/nonemptyText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agentId",
+        "parentAgentId",
+        "role",
+        "assignment",
+        "startedAt",
+        "endedAt",
+        "elapsedMs",
+        "runtime",
+        "plannedSkills",
+        "usedSkills",
+        "omittedSkills",
+        "pendingSkillIds",
+        "decisions",
+        "noDecisionDeclarations",
+        "violations",
+        "checks",
+        "retrospectives"
+      ],
+      "properties": {
+        "agentId": {
+          "$ref": "#/$defs/id"
+        },
+        "parentAgentId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "role": {
+          "enum": [
+            "implementer",
+            "reviewer",
+            "support"
+          ]
+        },
+        "assignment": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "startedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "endedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "elapsedMs": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "runtime": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/runtime"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "plannedSkills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/plannedSkill"
+          }
+        },
+        "usedSkills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/usedSkill"
+          }
+        },
+        "omittedSkills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/omittedSkill"
+          }
+        },
+        "pendingSkillIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/decision"
+          }
+        },
+        "noDecisionDeclarations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/noDecision"
+          }
+        },
+        "violations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/violation"
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/check"
+          }
+        },
+        "retrospectives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/retrospective"
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "round",
+        "reviewerAgentId",
+        "revision",
+        "verdict",
+        "evidence"
+      ],
+      "properties": {
+        "round": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "reviewerAgentId": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "enum": [
+                "APPROVED",
+                "NEEDS_CHANGES",
+                "ABORTED"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/nonemptyText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agentId",
+        "rootCause",
+        "correction",
+        "prevention"
+      ],
+      "properties": {
+        "agentId": {
+          "$ref": "#/$defs/id"
+        },
+        "rootCause": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "correction": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "prevention": {
+          "$ref": "#/$defs/nonemptyText"
+        }
+      }
+    },
+    "confirmation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewerAgentId",
+        "evidence"
+      ],
+      "properties": {
+        "reviewerAgentId": {
+          "$ref": "#/$defs/id"
+        },
+        "evidence": {
+          "$ref": "#/$defs/nonemptyText"
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "findingId",
+        "reviewerAgentId",
+        "severity",
+        "location",
+        "mistake",
+        "impact",
+        "response",
+        "confirmations"
+      ],
+      "properties": {
+        "findingId": {
+          "$ref": "#/$defs/id"
+        },
+        "reviewerAgentId": {
+          "$ref": "#/$defs/id"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "location": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "mistake": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "impact": {
+          "$ref": "#/$defs/nonemptyText"
+        },
+        "response": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/response"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confirmations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/confirmation"
+          }
+        }
+      }
+    }
+  }
+}

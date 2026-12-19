@@ -1,0 +1,23 @@
+id: port-types-only
+valid:
+  - |
+    import type { BriefEditionAggregate } from "@/backend/briefs/domain/brief-edition.aggregate";
+    export type { SaveResult } from "@/backend/briefs/application/save.result";
+    export type BriefEditionRepository = {
+      readonly save: (edition: BriefEditionAggregate) => Promise<void>;
+    };
+  - |
+    export interface Clock {
+      readonly now: () => Date;
+    }
+invalid:
+  - 'export enum State { Saved, Conflict }'
+  - 'export var table = new Map();'
+  - 'export namespace Storage { export const engine = "sqlite"; }'
+  - 'export class SqlRepository {}'
+  - 'export const repository = createRepository();'
+  - 'export default createRepository();'
+  - 'export { repository } from "@/backend/briefs/infrastructure/brief.repository";'
+  - 'import { DbClient } from "database";'
+  - 'import "server-only";'
+  - 'import type from "a-runtime-module";'

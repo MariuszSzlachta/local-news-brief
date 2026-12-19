@@ -1,0 +1,118 @@
+id: action-pure-delegator
+language: TypeScript
+files:
+  - src/app/**/*.action.ts
+severity: error
+message: Export an async const that passes its FormData parameter directly to an imported composition entry.
+rule:
+  kind: program
+  has:
+    not:
+      any:
+        - kind: comment
+        - kind: type_alias_declaration
+        - kind: interface_declaration
+        - kind: expression_statement
+          regex: ^["']use server["']\s*;?$
+        - kind: import_statement
+          matches: type-only-import
+        - kind: export_statement
+          regex: ^export\s+type\b
+        - matches: composition-import
+        - all:
+            - kind: export_statement
+            - regex: ^export\s+const\b
+            - has:
+                field: declaration
+                matches: action-declaration
+utils:
+  composition-import:
+    kind: import_statement
+    has:
+      field: source
+      regex: ^["']@/backend/[^/]+/composition/.+\.composition(\.ts)?["']$
+    all:
+      - has:
+          kind: import_clause
+          regex: ^\{
+  type-only-import:
+    kind: import_statement
+    regex: ^import\s+type\b
+    not:
+      regex: ^import\s+type\s+from\b
+  action-declaration:
+    all:
+      - kind: lexical_declaration
+      - has:
+          kind: variable_declarator
+          not:
+            any:
+              - precedes: { kind: variable_declarator }
+              - follows: { kind: variable_declarator }
+          has:
+            field: value
+            matches: action-arrow
+  action-arrow:
+    all:
+      - kind: arrow_function
+      - regex: ^async\b
+      - has:
+          field: body
+          any:
+            - matches: delegation
+            - kind: statement_block
+              has:
+                kind: return_statement
+                all:
+                  - nthChild:
+                      position: "1"
+                      ofRule: { not: { kind: comment } }
+                  - nthChild:
+                      position: "1"
+                      reverse: true
+                      ofRule: { not: { kind: comment } }
+                has:
+                  matches: delegation
+      - has:
+          field: parameters
+          has:
+            kind: required_parameter
+            has:
+              field: type
+              regex: ^:\s*FormData$
+            all:
+              - has:
+                  field: pattern
+                  kind: identifier
+                  pattern: $FORM
+      - inside:
+          kind: program
+          stopBy: end
+          has:
+            matches: composition-import
+            all:
+              - has:
+                  kind: import_specifier
+                  stopBy:
+                    not:
+                      any:
+                        - kind: import_clause
+                        - kind: named_imports
+                  any:
+                    - has:
+                        field: alias
+                        pattern: $SUBMIT
+                    - not:
+                        has:
+                          field: alias
+                          kind: identifier
+                      has:
+                        field: name
+                        pattern: $SUBMIT
+  delegation:
+    all:
+      - pattern: $SUBMIT($FORM)
+      - has:
+          field: function
+          kind: identifier
+          regex: ^submit[A-Z]

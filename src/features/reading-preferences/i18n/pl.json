@@ -1,0 +1,27 @@
+{
+  "title": "Długość briefu",
+  "instructions": "Wybierz rozmiar, żeby porównać wersje tej samej historii.",
+  "previewNote": "To tylko podgląd. Nie zapiszemy Twojego wyboru.",
+  "size": "Rozmiar briefu",
+  "fictional": "Przykład fikcyjny",
+  "storyTitle": "Nowa kładka nad rzeką",
+  "unavailable": "Podgląd jest niedostępny.",
+  "variant": "Wariant",
+  "sentences": {
+    "1": "W sobotę miasto otworzy kładkę nad rzeką.",
+    "2": "Połączy ona dworzec z parkiem.",
+    "3": "Spacer między nimi zajmie pięć minut.",
+    "4": "Na obu końcach kładki powstały łagodne podjazdy.",
+    "5": "Wieczorem drogę oświetlą lampy w poręczach.",
+    "6": "Przy wejściach ustawiono ławki.",
+    "7": "Wzdłuż dojść posadzono drzewa.",
+    "8": "Kładka będzie dostępna także dla rowerzystów.",
+    "9": "Miasto zapowiada otwarcie o godzinie dziesiątej.",
+    "10": "Wydarzeniu będzie towarzyszył spacer z przewodnikiem.",
+    "11": "Uczestnicy poznają historię obu brzegów rzeki.",
+    "12": "Udział w spacerze będzie bezpłatny.",
+    "13": "Budowa trwała dwa lata.",
+    "14": "Projekt sfinansowano z budżetu miasta.",
+    "15": "Po otwarciu teren wokół kładki pozostanie dostępny przez całą dobę."
+  }
+}

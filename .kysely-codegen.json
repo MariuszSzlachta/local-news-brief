@@ -1,0 +1,7 @@
+{
+  "dialect": "postgres",
+  "url": "env(ACCOUNTS_CODEGEN_DATABASE_URL)",
+  "defaultSchemas": ["accounts"],
+  "includePattern": "accounts.*",
+  "outFile": "src/backend/accounts/infrastructure/accounts-database/accounts-database.generated.ts"
+}

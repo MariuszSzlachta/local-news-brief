@@ -1,0 +1,16 @@
+[
+  {
+    "id": "A1",
+    "level": "provider",
+    "assertion": "Compare pinned SDK, legacy addresses and 64/63/254 limits. Invalid enrollment creates no marker, account or mail.",
+    "observation": "On the current production build with pinned Better Auth 1.7.30, PostgreSQL and SMTP, the co-boundary address of 64 local characters, 63 in a DNS label and 254 total persisted exactly one account and generated one proof message; registration released its reservation. An isolated 255 total, 65 local or 64 label returned invalid with unchanged admission, account, session, verification, reservation and mail counts. The existing pinned prior-identity fixture signs in and recovers legacy tagged, 64-local and 63-label accounts. Logs and disposable harness are in the accounts-release-p0-verification session.",
+    "result": "passed"
+  },
+  {
+    "id": "D2",
+    "level": "database",
+    "assertion": "EXPLAIN ANALYZE BUFFERS the real statements on 50000 live rows and sparse expiry. Bound filter work and page visits.",
+    "observation": "EXPLAIN ANALYZE BUFFERS ran the actual captured Kysely DELETE statements with their parameters, under rollback, against 50,000 live rows each and zero or seven expired rows. Session, verification and admission expiry used index conditions and visited 3/3/2 shared blocks without expiry, then 15/15/13 with sparse expiry (zero filter removals). Pending ceiling and range used indexed conditions, with 3 empty ceiling, 7 sparse ceiling and 5 sparse range visits. The actual prune deleted only seven expired rows per family and preserved all 50,000 live rows. Logs and executable witnesses are in the accounts-release-p0-verification session.",
+    "result": "passed"
+  }
+]

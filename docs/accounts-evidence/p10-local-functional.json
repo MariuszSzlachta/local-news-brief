@@ -1,0 +1,406 @@
+[
+  {
+    "id": "A1",
+    "level": "provider",
+    "assertion": "Compare pinned SDK, legacy addresses and 64/63/254 limits. Invalid enrollment creates no marker, account or mail.",
+    "observation": "P09's isolated pinned-provider replay accepted a 64-character local part, 63-character DNS label and 254-character total together, persisted one account, captured one proof and left no additional reservation. Overflow cases left the durable and mail snapshots equal. The current PostgreSQL suite preserved legacy reader identities through sign-in and recovery, and HTTP rejected unsupported input before effects.",
+    "result": "passed",
+    "inputs": [
+      {
+        "path": "ai/skills/shared/contracts/run-regressions.ts",
+        "sha256": "800e8879496189ca0ae4aa8785170d02461b7ad156c5b42c06f477d3133ac6b7"
+      },
+      {
+        "path": "src/backend/accounts/application/enrollment/enrollment.use-case.ts",
+        "sha256": "23a505b5ee8b1ec10f9dfe7f674b86729888b9bb6d8b937b9b49960b00c968e1"
+      },
+      {
+        "path": "src/backend/accounts/infrastructure/mailbox-provider/mailbox-provider.adapter.ts",
+        "sha256": "c616df2159fbfe323eec7c7a4abb22d792def13d6fc28198614abddde5749846"
+      },
+      {
+        "path": "src/backend/accounts/infrastructure/postgres-mailbox-reservation/postgres-mailbox-reservation.repository.ts",
+        "sha256": "6557f1d41e15ff4c7ab5fa557d6afc9da9063e1dca8f2f8147165f7e3dcac554"
+      },
+      {
+        "path": "src/backend/accounts/presentation/mailbox-address/mailbox-address.rule.ts",
+        "sha256": "759f06684f4ce7524edbb207cb3835be6b7ec2451f68579513594807000ee1f2"
+      },
+      {
+        "path": "src/shared/core/forms/account-input/account-input.config.ts",
+        "sha256": "5d5817e7f375e4e624bef19d6265d3fdc3a96bf5bd77ee6604a2543b455d27c2"
+      },
+      {
+        "path": "src/shared/core/forms/account-input/account-input.schema.ts",
+        "sha256": "4b44786ed444d8b9c23920e8914c3ce018ff354ac924d50438d11d28c08df717"
+      },
+      {
+        "path": "src/shared/core/forms/account-input/mailbox-ascii.pattern.ts",
+        "sha256": "0c9a1b0cc0957f198a16d3653b4966e160a44cff898f333284f34ea2f7fa6e5f"
+      },
+      {
+        "path": "tests/accounts/accounts-db.test.mts",
+        "sha256": "ed76184bfa39f52e1459145a50c3840538cc5b7714a87cdc984c0380857bda2b"
+      },
+      {
+        "path": "tests/accounts/accounts-http.test.mts",
+        "sha256": "cafbde53fd3bd3eaa0e26f1d2558b86e8710b47d02929c36c851a8d262fc5ebd"
+      }
+    ]
+  },
+  {
+    "id": "A2",
+    "level": "unit",
+    "assertion": "Reject non-ASCII before folding case. Distinguish Kelvin sign from ASCII K and check legacy lookup.",
+    "observation": "The mailbox rule and A2 regression normalize ASCII K and k equally and reject the Kelvin sign before folding. HTTP observed unchanged durable and delivery state on unsupported input. The real provider fixture returned the original identity for prior tagged and length-boundary addresses.",
+    "result": "passed",
+    "inputs": [
+      {
+        "path": "ai/skills/shared/contracts/accounts-regression.test.mts",
+        "sha256": "b09e4203ed8d6efac06fb5fcef89e720603e1e85e5241ff257a3641a4bf311e9"
+      },
+      {
+        "path": "src/backend/accounts/infrastructure/mailbox-provider/mailbox-provider.adapter.ts",
+        "sha256": "c616df2159fbfe323eec7c7a4abb22d792def13d6fc28198614abddde5749846"
+      },
+      {
+        "path": "src/backend/accounts/infrastructure/verified-session/verified-session.adapter.ts",
+        "sha256": "2fd1c2f66ad8e392c11b550fdcc0d02b58e6873a9ffad8a8e8ab6574634333b2"
+      },
+      {
+        "path": "src/backend/accounts/presentation/mailbox-address/mailbox-address.rule.test.ts",
+        "sha256": "ce67f43b0e26d3254f476696922f044d7bbde9c8e8d0277a3ae457c91a9def99"
+      },
+      {
+        "path": "src/backend/accounts/presentation/mailbox-address/mailbox-address.rule.ts",
+        "sha256": "759f06684f4ce7524edbb207cb3835be6b7ec2451f68579513594807000ee1f2"
+      },
+      {
+        "path": "src/shared/core/forms/account-input/account-input.config.ts",
+        "sha256": "5d5817e7f375e4e624bef19d6265d3fdc3a96bf5bd77ee6604a2543b455d27c2"
+      },
+      {
+        "path": "src/shared/core/forms/account-input/account-input.schema.ts",
+        "sha256": "4b44786ed444d8b9c23920e8914c3ce018ff354ac924d50438d11d28c08df717"
+      },
+      {
+        "path": "src/shared/core/forms/account-input/mailbox-ascii.pattern.ts",
+        "sha256": "0c9a1b0cc0957f198a16d3653b4966e160a44cff898f333284f34ea2f7fa6e5f"
+      },
+      {
+        "path": "tests/accounts/accounts-db.test.mts",
+        "sha256": "ed76184bfa39f52e1459145a50c3840538cc5b7714a87cdc984c0380857bda2b"
+      },
+      {
+        "path": "tests/accounts/accounts-http.test.mts",
+        "sha256": "cafbde53fd3bd3eaa0e26f1d2558b86e8710b47d02929c36c851a8d262fc5ebd"
+      }
+    ]
+  },
+  {
+    "id": "A4",
+    "level": "http",
+    "assertion": "Round-trip issuance and clearing, duplicate attributes and empty token. No confirmed login before serialization succeeds.",
+    "observation": "Real HTTP issued a nonempty host-only session cookie and sign-out cleared that session. A same-origin revisit using the revoked session became anonymous while the other reader's session remained in PostgreSQL. The decoder rejected a duplicate attribute and an empty token. The A4 regression observed an uncertain outcome in the use case, and the real provider fixture observed unavailable without a published cookie or redirect for an unrepresentable result.",
+    "result": "passed",
+    "inputs": [
+      {
+        "path": "ai/skills/shared/contracts/accounts-regression.test.mts",
+        "sha256": "b09e4203ed8d6efac06fb5fcef89e720603e1e85e5241ff257a3641a4bf311e9"
+      },
+      {
+        "path": "src/app/account/page.tsx",
+        "sha256": "499a91a08cb9a9dc20e60f26941309ef9e94dec0b839c6dfb6cf630ab8af6815"
+      },
+      {
+        "path": "src/backend/accounts/infrastructure/verified-session/verified-session.adapter.ts",
+        "sha256": "2fd1c2f66ad8e392c11b550fdcc0d02b58e6873a9ffad8a8e8ab6574634333b2"
+      },
+      {
+        "path": "src/backend/accounts/presentation/accounts-http-response/accounts-http-response.factory.ts",
+        "sha256": "03b888a823bc16f7915ecd1a5f50c15f051886618e230d0a19e57dbb4ca4d945"
+      },
+      {
+        "path": "src/backend/accounts/presentation/reader-response/reader-response.presenter.ts",
+        "sha256": "f07634a320a55b827eceaf50e89d7c9e92792b2b5a2a626f08bbe560ac8bf2c5"
+      },
+      {
+        "path": "src/shared/backend/http/accounts-session-cookie/accounts-session-cookie.decoder.test.ts",
+        "sha256": "f84c8f583451f9dbc687aec64b4f28f9b3dc84932d1b9d39e93fdb47e16e528d"
+      },
+      {
+        "path": "src/shared/backend/http/accounts-session-cookie/accounts-session-cookie.decoder.ts",
+        "sha256": "829b9d48cb81d8eaa6e6557c918c887f33efcfc0416ee8895d7dec03db3ae6b2"
+      },
+      {
+        "path": "src/shared/backend/http/accounts-session-cookie/accounts-session-cookie.profile.ts",
+        "sha256": "ba051f198e792079abe4d81c85cee01df364ea15e14b46c03ab37b679c3dda85"
+      },
+      {
+        "path": "src/shared/backend/http/accounts-session-cookie/cookie-wire.pattern.ts",
+        "sha256": "200986c6547b31daec7e3baa54667ba062f0f1fcadf659d1658b58383eeefc37"
+      },
+      {
+        "path": "src/shared/core/http/accounts-session-cookie/accounts-session-cookie.config.ts",
+        "sha256": "cb8e8b75a1e8cb8798db9f52fd6bc22fee9a46dec57570873d56070e9e5104d7"
+      },
+      {
+        "path": "tests/accounts/accounts-db.test.mts",
+        "sha256": "ed76184bfa39f52e1459145a50c3840538cc5b7714a87cdc984c0380857bda2b"
+      },
+      {
+        "path": "tests/accounts/accounts-http.test.mts",
+        "sha256": "cafbde53fd3bd3eaa0e26f1d2558b86e8710b47d02929c36c851a8d262fc5ebd"
+      }
+    ]
+  },
+  {
+    "id": "A7",
+    "level": "database",
+    "assertion": "Interrupt between verification and password persistence. Recover without duplicate proof consumption or unusable account.",
+    "observation": "The pinned-provider fixture interrupted activation after the credential write and before setting verification. It observed one consumed proof and one retained reservation, blocked competing work, then reconciled the exact owner. A fresh registration proof completed activation and a subsequent sign-in succeeded.",
+    "result": "passed",
+    "inputs": [
+      {
+        "path": "ai/skills/shared/contracts/run-regressions.ts",
+        "sha256": "800e8879496189ca0ae4aa8785170d02461b7ad156c5b42c06f477d3133ac6b7"
+      },
+      {
+        "path": "src/backend/accounts/application/enrollment/enrollment.use-case.ts",
+        "sha256": "23a505b5ee8b1ec10f9dfe7f674b86729888b9bb6d8b937b9b49960b00c968e1"
+      },
+      {
+        "path": "src/backend/accounts/infrastructure/mailbox-provider/mailbox-provider.adapter.ts",
+        "sha256": "c616df2159fbfe323eec7c7a4abb22d792def13d6fc28198614abddde5749846"
+      },
+      {
+        "path": "src/backend/accounts/infrastructure/password-proof/password-proof.adapter.ts",
+        "sha256": "4f98811d5f22e39ccaf19abb7d7999f486b57f0aaf1d5536ccb35cb9f9a8a771"
+      },
+      {
+        "path": "src/backend/accounts/infrastructure/postgres-mailbox-reservation/postgres-mailbox-reservation.repository.ts",
+        "sha256": "6557f1d41e15ff4c7ab5fa557d6afc9da9063e1dca8f2f8147165f7e3dcac554"
+      },
+      {
+        "path": "src/backend/accounts/infrastructure/verified-session/verified-session.adapter.ts",
+        "sha256": "2fd1c2f66ad8e392c11b550fdcc0d02b58e6873a9ffad8a8e8ab6574634333b2"
+      },
+      {
+        "path": "tests/accounts/accounts-db.test.mts",
+        "sha256": "ed76184bfa39f52e1459145a50c3840538cc5b7714a87cdc984c0380857bda2b"
+      }
+    ]
+  },
+  {
+    "id": "A8",
+    "level": "browser",
+    "assertion": "Compare unknown, pending and verified recipients. Keep neutral copy without asserting actual delivery.",
+    "observation": "HTTP used genuinely missing, pending and verified synthetic accounts and observed the same redirect with no cookies, while mail incremented for missing and pending only. Chromium rendered conditional Polish copy for initial enrollment, a pending repeat and a verified repeat. The verified repeat delivered no new message. The English regression checked the exact conditional wording.",
+    "result": "passed",
+    "inputs": [
+      {
+        "path": "ai/skills/shared/contracts/accounts-regression.test.mts",
+        "sha256": "b09e4203ed8d6efac06fb5fcef89e720603e1e85e5241ff257a3641a4bf311e9"
+      },
+      {
+        "path": "src/app/access/page.tsx",
+        "sha256": "08965ced80d1e6150f0aeb9c01a29654375137ee57336d4b20141f78e6f9d83d"
+      },
+      {
+        "path": "src/backend/accounts/application/enrollment/enrollment.use-case.ts",
+        "sha256": "23a505b5ee8b1ec10f9dfe7f674b86729888b9bb6d8b937b9b49960b00c968e1"
+      },
+      {
+        "path": "src/backend/accounts/composition/reader-enrollment-access/reader-access-availability.policy.ts",
+        "sha256": "f5bddc19cd11d13263d4b18329cd39fd77509fc845e2f3025b1de68a289f938e"
+      },
+      {
+        "path": "src/backend/accounts/presentation/reader-response/reader-response.presenter.ts",
+        "sha256": "f07634a320a55b827eceaf50e89d7c9e92792b2b5a2a626f08bbe560ac8bf2c5"
+      },
+      {
+        "path": "src/features/accounts/i18n/en.json",
+        "sha256": "f90c8b2db092708ad17038c4d9047f3829a3a7494ab4ec94266206b4178c7f27"
+      },
+      {
+        "path": "src/features/accounts/i18n/pl.json",
+        "sha256": "d32ee3c763483ff6b71706ff155167426f8d433321d071fb120c338ad81e68ab"
+      },
+      {
+        "path": "src/features/accounts/model/access-query/access-query.validator.ts",
+        "sha256": "203e7833cf4f4158ecaa25b941b61d66bbcb5c9c09f6d9a33b9f525d8859faf9"
+      },
+      {
+        "path": "src/features/accounts/model/access-screen/access-screen.view-model.ts",
+        "sha256": "c1fb4308e9d397de2a1d33238adc170183fd4b4a7b88a0608015fef0c2516a11"
+      },
+      {
+        "path": "src/features/accounts/model/access-status/access-status.view-model.ts",
+        "sha256": "3a8cfde1a2e778d09bb665f5d8fffc22e953efdb173163c29fd048381d80f50b"
+      },
+      {
+        "path": "src/features/accounts/ui/access-screen/access-screen.view.tsx",
+        "sha256": "3bd4b1e419d00536be603a168a63d981dfb113936bb0d6f5ba62fe2773bf274b"
+      },
+      {
+        "path": "src/features/accounts/ui/accounts-status/accounts-status.component.tsx",
+        "sha256": "807f2e4690da7012596bec28f1eba078ea422db713c46a6af48bbeda8761cddd"
+      },
+      {
+        "path": "tests/accounts/accounts-browser.test.mts",
+        "sha256": "fd8866b312c8835034b8ce8ad7d7beab1966e01090121b1bd88fe33d9adcff8b"
+      },
+      {
+        "path": "tests/accounts/accounts-http.test.mts",
+        "sha256": "cafbde53fd3bd3eaa0e26f1d2558b86e8710b47d02929c36c851a8d262fc5ebd"
+      }
+    ]
+  },
+  {
+    "id": "B9",
+    "level": "unit",
+    "assertion": "Exercise legal transitions for missing, pending and verified readers including competing completion attempts.",
+    "observation": "Enrollment unit cases covered missing, pending and verified readers and the legal confirmation branches. HTTP reissued the proof for the same pending account, and the PostgreSQL contention case observed a busy competing confirmation without a second credential operation.",
+    "result": "passed",
+    "inputs": [
+      {
+        "path": "ai/skills/shared/contracts/run-regressions.ts",
+        "sha256": "800e8879496189ca0ae4aa8785170d02461b7ad156c5b42c06f477d3133ac6b7"
+      },
+      {
+        "path": "src/backend/accounts/application/enrollment/enrollment.use-case.test.ts",
+        "sha256": "631f4a8caf7b2d00340cb316c676ad130f43cffeee51ea3970683a833b62c285"
+      },
+      {
+        "path": "src/backend/accounts/application/enrollment/enrollment.use-case.ts",
+        "sha256": "23a505b5ee8b1ec10f9dfe7f674b86729888b9bb6d8b937b9b49960b00c968e1"
+      },
+      {
+        "path": "src/backend/accounts/infrastructure/mailbox-provider/mailbox-provider.adapter.ts",
+        "sha256": "c616df2159fbfe323eec7c7a4abb22d792def13d6fc28198614abddde5749846"
+      },
+      {
+        "path": "src/backend/accounts/infrastructure/password-proof/password-proof.adapter.ts",
+        "sha256": "4f98811d5f22e39ccaf19abb7d7999f486b57f0aaf1d5536ccb35cb9f9a8a771"
+      },
+      {
+        "path": "src/backend/accounts/infrastructure/postgres-mailbox-reservation/postgres-mailbox-reservation.repository.ts",
+        "sha256": "6557f1d41e15ff4c7ab5fa557d6afc9da9063e1dca8f2f8147165f7e3dcac554"
+      },
+      {
+        "path": "tests/accounts/accounts-db.test.mts",
+        "sha256": "ed76184bfa39f52e1459145a50c3840538cc5b7714a87cdc984c0380857bda2b"
+      },
+      {
+        "path": "tests/accounts/accounts-http.test.mts",
+        "sha256": "cafbde53fd3bd3eaa0e26f1d2558b86e8710b47d02929c36c851a8d262fc5ebd"
+      }
+    ]
+  },
+  {
+    "id": "C6",
+    "level": "http",
+    "assertion": "Read a live account with delivery unavailable. Only dependent operations may fail.",
+    "observation": "With mail absent or quota invalid, two consecutive authenticated Account requests each made one fresh session SELECT with no transport and no extra launch in the bounded post-response observation. Sign-out, existing confirmation and reset worked. Dependent issuance returned unavailable with equal durable and mail snapshots.",
+    "result": "passed",
+    "inputs": [
+      {
+        "path": "ai/skills/shared/contracts/run-regressions.ts",
+        "sha256": "800e8879496189ca0ae4aa8785170d02461b7ad156c5b42c06f477d3133ac6b7"
+      },
+      {
+        "path": "src/app/account/page.tsx",
+        "sha256": "499a91a08cb9a9dc20e60f26941309ef9e94dec0b839c6dfb6cf630ab8af6815"
+      },
+      {
+        "path": "src/backend/accounts/composition/reader-access/reader-access.composition.ts",
+        "sha256": "acfb6a78868b301d06fe59d4fd85b1210ec2669e80ce186b173649cefc755190"
+      },
+      {
+        "path": "src/backend/accounts/composition/reader-enrollment-access/reader-access-availability.policy.ts",
+        "sha256": "f5bddc19cd11d13263d4b18329cd39fd77509fc845e2f3025b1de68a289f938e"
+      },
+      {
+        "path": "src/backend/accounts/composition/reader-runtime/reader-runtime.composition.ts",
+        "sha256": "1c8305a495ceb47e853750d3d9f08c189b9a2de22cc937d1df3ea8baf37cdd83"
+      },
+      {
+        "path": "src/backend/accounts/infrastructure/delivery-settings/delivery-settings.config.ts",
+        "sha256": "3ec92794f61d06b9476d54a8323137e17a1409865eb6a3217190780c098021dc"
+      },
+      {
+        "path": "src/backend/accounts/infrastructure/reader-ingress-settings/reader-ingress-settings.config.ts",
+        "sha256": "e3276da9cf468186ec2ed0e6798b62285b262ea7b54a53e043d78bf33649b81d"
+      },
+      {
+        "path": "src/backend/accounts/infrastructure/reader-settings/reader-settings.config.ts",
+        "sha256": "cf542bf96ec0a21da174eeb48c0e685aa7a5f9084ef9d75ad2fc87de45a1bc7e"
+      },
+      {
+        "path": "src/backend/accounts/infrastructure/verified-session/verified-session.adapter.ts",
+        "sha256": "2fd1c2f66ad8e392c11b550fdcc0d02b58e6873a9ffad8a8e8ab6574634333b2"
+      },
+      {
+        "path": "tests/accounts/accounts-http.test.mts",
+        "sha256": "cafbde53fd3bd3eaa0e26f1d2558b86e8710b47d02929c36c851a8d262fc5ebd"
+      },
+      {
+        "path": "tests/accounts/accounts-test-server.mts",
+        "sha256": "2efdc7a66a7b90dd4019ad2a7f0443e6e6d74c4a64cebb0be98ecb4856f384cb"
+      }
+    ]
+  },
+  {
+    "id": "E4",
+    "level": "browser",
+    "assertion": "Submit a native form through 429 and 503. Observe accessible explanation and safe retry without secrets.",
+    "observation": "Chromium submitted native forms with JavaScript enabled and disabled. It observed 429 and 503, Retry-After only on 429, localized headings, no submitted mailbox or active form, and a keyboard-accessible GET link back to sign-in. The delegated HTTP E4 witness also observed that the error document did not contain the submitted password.",
+    "result": "passed",
+    "inputs": [
+      {
+        "path": "ai/skills/shared/contracts/run-regressions.ts",
+        "sha256": "800e8879496189ca0ae4aa8785170d02461b7ad156c5b42c06f477d3133ac6b7"
+      },
+      {
+        "path": "src/app/access/page.tsx",
+        "sha256": "08965ced80d1e6150f0aeb9c01a29654375137ee57336d4b20141f78e6f9d83d"
+      },
+      {
+        "path": "src/backend/accounts/presentation/accounts-http-response/accounts-http-response.factory.ts",
+        "sha256": "03b888a823bc16f7915ecd1a5f50c15f051886618e230d0a19e57dbb4ca4d945"
+      },
+      {
+        "path": "src/backend/accounts/presentation/accounts-http-response/form-feedback.presenter.ts",
+        "sha256": "bbafe14b965279fc9716f205a67c550af7e2b214abb295fc0e35cbc8f618680b"
+      },
+      {
+        "path": "src/backend/accounts/presentation/accounts-response-security/accounts-response-security.config.ts",
+        "sha256": "4fd2ae1b34662497c8eef038b25dff929b121b4a1dbec17ea219505e8a1a529c"
+      },
+      {
+        "path": "src/backend/accounts/presentation/reader-response/reader-response.presenter.ts",
+        "sha256": "f07634a320a55b827eceaf50e89d7c9e92792b2b5a2a626f08bbe560ac8bf2c5"
+      },
+      {
+        "path": "src/features/accounts/i18n/pl.json",
+        "sha256": "d32ee3c763483ff6b71706ff155167426f8d433321d071fb120c338ad81e68ab"
+      },
+      {
+        "path": "src/i18n/accounts-feedback.ts",
+        "sha256": "8b30f96f9f051a7b73b45e9a423bf5094418566bf378be4c6cc87145a40aa910"
+      },
+      {
+        "path": "src/shared/core/routing/accounts-routes/accounts-routes.config.ts",
+        "sha256": "4bdd5d9e8f521e7775c4d7fae1c6aff1064e343079c1bd7becb7137fca93ca9e"
+      },
+      {
+        "path": "tests/accounts/accounts-browser.test.mts",
+        "sha256": "fd8866b312c8835034b8ce8ad7d7beab1966e01090121b1bd88fe33d9adcff8b"
+      },
+      {
+        "path": "tests/accounts/p03-access-availability.integration.mts",
+        "sha256": "d5e9b35f3c6c1d4444c058d05eb88b7fa66a7b0055c716e25eced5cdd5497d9b"
+      }
+    ]
+  }
+]

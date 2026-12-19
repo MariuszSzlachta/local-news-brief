@@ -1,0 +1,9 @@
+id: no-raw-formdata-outside-parser
+valid:
+  - 'const submit = (data: FormData) => decodeForm(data);'
+  - 'const find = (formData: Map<string, string>) => formData.get("search");'
+  - 'const find = (formData: URLSearchParams) => formData.getAll("search");'
+invalid:
+  - 'const submit = (formData: FormData) => formData.get("theme");'
+  - 'const submit = (payload: FormData) => payload.getAll("theme");'
+  - 'const submit = (payload: FormData) => payload["get"]("theme");'
