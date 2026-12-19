@@ -65,3 +65,5 @@ Read [Contributing](CONTRIBUTING.md) before opening a change.
 ## License
 
 [MIT](LICENSE) © 2026 Mariusz Szlachta.
+
+[Review the contribution guidelines](CONTRIBUTING.md#updating-and-landing-a-feature) before submitting a pull request.
